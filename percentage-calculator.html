@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Percentage Calculator – Work Out Any Percentage | SaveTill</title>
+<meta name="description" content="Free percentage calculator. Find a percentage of a number, what percent one number is of another, and percentage increase or decrease. Fast and simple.">
+<meta name="robots" content="noindex, follow">
+<meta name="google-site-verification" content="BuUxXVAO_NKIyF4n6360b5zCXGABFgr4TGQgTNRMU44" />
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-5609323917031315" crossorigin="anonymous"></script>
+<link rel="canonical" href="https://savetill.net/percentage-calculator">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://savetill.net/"},{"@type":"ListItem","position":2,"name":"Percentage Calculator"}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"Percentage Calculator","url":"https://savetill.net/percentage-calculator","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"author":{"@type":"Person","name":"Yuki Aoki","url":"https://savetill.net/about"},"reviewedBy":{"@type":"Person","name":"Yuki Aoki"},"dateModified":"2026-06-30","publisher":{"@type":"Organization","name":"SaveTill"}}</script>
+<meta property="og:title" content="Percentage Calculator – Work Out Any Percentage">
+<meta property="og:description" content="Find a percentage of a number, percentage change, and more.">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://savetill.net/og-image.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://savetill.net/og-image.png">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[
+ {"@type":"Question","name":"How do I calculate a percentage of a number?","acceptedAnswer":{"@type":"Answer","text":"Multiply the number by the percentage and divide by 100. For example, 20% of 150 is 150 x 20 / 100 = 30."}},
+ {"@type":"Question","name":"How do I find percentage change?","acceptedAnswer":{"@type":"Answer","text":"Subtract the old value from the new value, divide by the old value, and multiply by 100. A positive result is an increase; a negative result is a decrease."}},
+ {"@type":"Question","name":"How do I find what percent one number is of another?","acceptedAnswer":{"@type":"Answer","text":"Divide the first number by the second and multiply by 100. For example, 30 is 30 / 150 x 100 = 20% of 150."}},
+ {"@type":"Question","name":"How do I add a percentage to a number?","acceptedAnswer":{"@type":"Answer","text":"Find the percentage of the number, then add it. A 10% increase on 200 is 200 + (200 x 10 / 100) = 220."}},
+ {"@type":"Question","name":"Why isn't a 25% increase cancelled by a 25% decrease?","acceptedAnswer":{"@type":"Answer","text":"Each percentage applies to a different base. 100 increased by 25% is 125; 125 decreased by 25% is about 94, not 100, because the 25% is taken from the larger number."}},
+ {"@type":"Question","name":"What is 20% of 150?","acceptedAnswer":{"@type":"Answer","text":"150 x 20 / 100 = 30."}},
+ {"@type":"Question","name":"Is my data saved?","acceptedAnswer":{"@type":"Answer","text":"No. Everything runs in your browser and nothing is uploaded."}}
+]}
+</script>
+<style>
+  :root{--ink:#0f172a;--muted:#64748b;--brand:#2563eb;--brand-2:#0ea5e9;--ring:#e2e8f0;--soft:#f1f5f9;--card:#fff}
+  *{box-sizing:border-box}
+  body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;color:var(--ink);background:linear-gradient(180deg,#eef2ff,#f8fafc 240px);line-height:1.55}
+  .wrap{max-width:820px;margin:0 auto;padding:24px 16px 64px}
+  header.site{display:flex;align-items:center;gap:10px;padding:8px 0 18px}
+  header.site .logo{width:34px;height:34px;border-radius:9px;background:linear-gradient(135deg,var(--brand),var(--brand-2));display:grid;place-items:center;color:#fff;font-weight:800}
+  header.site a{color:inherit;text-decoration:none;font-weight:800;font-size:18px}
+  h1{font-size:28px;line-height:1.2;margin:6px 0 6px}
+  .sub{color:var(--muted);margin:0 0 18px}
+  .card{background:var(--card);border:1px solid var(--ring);border-radius:16px;padding:20px;box-shadow:0 6px 24px rgba(2,6,23,.06);margin-bottom:16px}
+  .card h3{margin:0 0 12px;font-size:16px}
+  .ineq{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+  .ineq input{width:90px;padding:10px 12px;border:1px solid var(--ring);border-radius:10px;font-size:16px;outline:none}
+  .ineq input:focus{border-color:var(--brand);box-shadow:0 0 0 3px rgba(37,99,235,.15)}
+  .ineq .out{font-weight:800;color:var(--brand);font-size:18px;margin-left:6px}
+  .adslot{margin:26px 0;min-height:90px;border:1px dashed var(--ring);border-radius:12px;display:grid;place-items:center;color:#64748b;font-size:13px;background:#fff}
+  .content h2{font-size:20px;margin:28px 0 8px}
+  .content p{color:#334155}
+  .faq details{border:1px solid var(--ring);border-radius:10px;padding:10px 14px;margin:8px 0;background:#fff}
+  .faq summary{font-weight:600;cursor:pointer}
+  .more{margin-top:24px;background:#fff;border:1px solid var(--ring);border-radius:12px;padding:14px 16px}
+  .more a{color:var(--brand);text-decoration:none;font-weight:600}
+  footer{margin-top:36px;color:var(--muted);font-size:13px;text-align:center}
+  footer a{color:var(--brand);text-decoration:none}
+</style>
+<script>window.ST_CUR=localStorage.getItem('stCur')||'$';</script>
+<style>.adslot{display:none}</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="site"><span class="logo">$</span><a href="index.html">SaveTill</a></header>
+  <script src="nav.js" defer></script>
+
+  <nav aria-label="Breadcrumb" style="font-size:13px;color:#64748b;margin:2px 0 10px"><a href="index.html" style="color:#2563eb;text-decoration:none">Home</a> &rsaquo; <span>Percentage Calculator</span></nav>
+  <h1>Percentage Calculator</h1>
+  <p class="sub">Three quick percentage tools in one. Type your numbers and the answer updates instantly.</p>
+  <p style="font-size:12px;color:#64748b;margin:-10px 0 16px">Last updated: June 2026 · Reviewed by Yuki Aoki · SaveTill</p>
+
+  <div class="adslot"></div>
+
+  <div class="card">
+    <h3>What is X% of Y?</h3>
+    <div class="ineq">
+      What is <input id="a1" type="number" step="any" value="20">% of <input id="a2" type="number" step="any" value="150">?
+      <span class="out" id="r1">—</span>
+    </div>
+  </div>
+
+  <div class="card">
+    <h3>X is what percent of Y?</h3>
+    <div class="ineq">
+      <input id="b1" type="number" step="any" value="30"> is what % of <input id="b2" type="number" step="any" value="150">?
+      <span class="out" id="r2">—</span>
+    </div>
+  </div>
+
+  <div class="card">
+    <h3>Percentage change from X to Y</h3>
+    <div class="ineq">
+      From <input id="c1" type="number" step="any" value="120"> to <input id="c2" type="number" step="any" value="150"> is
+      <span class="out" id="r3">—</span>
+    </div>
+  </div>
+
+  <div class="adslot"></div>
+
+  <div class="content">
+    <h2>How to calculate percentages</h2>
+    <p>A percentage is just a fraction out of 100. The three boxes above cover the questions people ask most, each with its own simple formula.</p>
+
+    <h2>The three formulas</h2>
+    <p style="background:#f8fafc;border:1px solid #e2e8f0;border-radius:10px;padding:14px 16px;text-align:center;font-size:15px">X% of Y = Y × X ÷ 100　·　X is what % of Y = X ÷ Y × 100　·　Change = (New − Old) ÷ Old × 100</p>
+
+    <h2>Worked examples</h2>
+    <ul>
+      <li><strong>What is 20% of 150?</strong> → 150 × 20 ÷ 100 = <strong>30</strong></li>
+      <li><strong>30 is what % of 150?</strong> → 30 ÷ 150 × 100 = <strong>20%</strong></li>
+      <li><strong>From 120 to 150?</strong> → (150 − 120) ÷ 120 × 100 = <strong>+25%</strong></li>
+    </ul>
+
+    <h2>A percentage trap to know</h2>
+    <p>A 25% increase isn't undone by a 25% decrease, because each percentage applies to a different starting number. Go up 25% from 100 and you get 125; drop 25% from 125 and you land on about 94 — not 100. The same idea explains why a 50% loss needs a 100% gain to break even.</p>
+
+    <h2>Everyday uses</h2>
+    <p>Percentages show up everywhere: discounts while shopping, tips at restaurants, interest on savings, tax, exam scores, and price changes. A quick calculator saves time and avoids mistakes.</p>
+
+    <h2>Common mistakes to avoid</h2>
+    <p>Dividing by the new value instead of the old one when finding percentage change. Adding and subtracting the same percentage and expecting to return to the start. Confusing "percent" with "percentage points" (a rate going from 5% to 6% is a 1 percentage-point rise, but a 20% increase).</p>
+
+    <h2>Frequently asked questions</h2>
+    <div class="faq">
+      <details><summary>What is 20% of 150?</summary><p>150 × 20 ÷ 100 = 30.</p></details>
+      <details><summary>How do I find what percent one number is of another?</summary><p>Divide the first by the second and multiply by 100. 30 ÷ 150 × 100 = 20%.</p></details>
+      <details><summary>How do I add a percentage to a number?</summary><p>Find the percentage, then add it. A 10% increase on 200: 200 + (200 × 10 ÷ 100) = 220.</p></details>
+      <details><summary>Why doesn't +25% then −25% return to the start?</summary><p>Each percentage applies to a different base, so you land slightly below where you began.</p></details>
+      <details><summary>What's the difference between percent and percentage points?</summary><p>Going from 5% to 6% is +1 percentage point, but a 20% relative increase.</p></details>
+      <details><summary>Is my data saved?</summary><p>No. Everything runs in your browser; nothing is uploaded.</p></details>
+    </div>
+
+    <div class="more">
+      🔗 More everyday tools: <a href="tip-calculator.html">Tip →</a> &nbsp;·&nbsp; <a href="discount-calculator.html">Discount →</a> &nbsp;·&nbsp; <a href="hours-calculator.html">Hours →</a> &nbsp;·&nbsp; <a href="index.html">All tools →</a>
+    </div>
+  </div>
+
+  <footer>
+    <p><a href="index.html">Home</a> · <a href="about.html">About</a> · <a href="privacy.html">Privacy Policy</a> · <a href="contact.html">Contact</a></p>
+    <p>© <span id="yr"></span> SaveTill. Free money calculators.</p>
+  </footer>
+</div>
+
+<script>
+  document.getElementById('yr').textContent=new Date().getFullYear();
+  function num(id){return parseFloat(document.getElementById(id).value);}
+  function r(n){return Math.round(n*100)/100;}
+  ['a1','a2','b1','b2','c1','c2'].forEach(function(id){document.getElementById(id).addEventListener('input',calc);});
+  function calc(){
+    var a1=num('a1'),a2=num('a2');
+    document.getElementById('r1').textContent=(isNaN(a1)||isNaN(a2))?'—':r(a1*a2/100);
+    var b1=num('b1'),b2=num('b2');
+    document.getElementById('r2').textContent=(isNaN(b1)||isNaN(b2)||b2===0)?'—':r(b1/b2*100)+'%';
+    var c1=num('c1'),c2=num('c2');
+    if(isNaN(c1)||isNaN(c2)||c1===0){document.getElementById('r3').textContent='—';}
+    else{var ch=(c2-c1)/Math.abs(c1)*100;document.getElementById('r3').textContent=(ch>=0?'+':'')+r(ch)+'%';}
+  }
+  calc();
+</script>
+</body>
+</html>

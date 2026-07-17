@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Simple Interest Calculator – Interest &amp; Total | SaveTill</title>
+<meta name="description" content="Free simple interest calculator. Work out the interest and final amount from your principal, annual rate, and time period.">
+<meta name="robots" content="noindex, follow">
+<meta name="google-site-verification" content="BuUxXVAO_NKIyF4n6360b5zCXGABFgr4TGQgTNRMU44" />
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-5609323917031315" crossorigin="anonymous"></script>
+<link rel="canonical" href="https://savetill.net/simple-interest-calculator">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://savetill.net/"},{"@type":"ListItem","position":2,"name":"Simple Interest Calculator"}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"Simple Interest Calculator","url":"https://savetill.net/simple-interest-calculator","applicationCategory":"FinanceApplication","operatingSystem":"Any","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"author":{"@type":"Person","name":"Yuki Aoki","url":"https://savetill.net/about"},"reviewedBy":{"@type":"Person","name":"Yuki Aoki"},"dateModified":"2026-06-30","publisher":{"@type":"Organization","name":"SaveTill"}}</script>
+<meta property="og:title" content="Simple Interest Calculator">
+<meta property="og:description" content="Calculate simple interest and the final amount.">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://savetill.net/og-image.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://savetill.net/og-image.png">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[
+ {"@type":"Question","name":"How do I calculate simple interest?","acceptedAnswer":{"@type":"Answer","text":"Multiply the principal by the annual interest rate (as a decimal) by the time in years. Interest = P x r x t."}},
+ {"@type":"Question","name":"What is the difference between simple and compound interest?","acceptedAnswer":{"@type":"Answer","text":"Simple interest is calculated only on the original principal. Compound interest is also calculated on the interest already earned, so it grows faster over time."}},
+ {"@type":"Question","name":"What is 5% simple interest on $5,000 for 3 years?","acceptedAnswer":{"@type":"Answer","text":"5,000 x 0.05 x 3 = 750 in interest, for a final amount of 5,750."}},
+ {"@type":"Question","name":"When is simple interest used?","acceptedAnswer":{"@type":"Answer","text":"Some short-term and car loans, certain bonds, and many informal loans use simple interest. Savings accounts and most long-term investments use compound interest."}},
+ {"@type":"Question","name":"Can I solve for the rate or time?","acceptedAnswer":{"@type":"Answer","text":"Yes. Rearrange Interest = P x r x t: rate = Interest / (P x t), and time = Interest / (P x r)."}},
+ {"@type":"Question","name":"Is interest added monthly or yearly here?","acceptedAnswer":{"@type":"Answer","text":"Simple interest is a flat total over the whole period, so the timing of payments does not change the amount. Enter the time in years, including fractions like 0.5 for six months."}},
+ {"@type":"Question","name":"Does simple interest compound?","acceptedAnswer":{"@type":"Answer","text":"No. By definition it never earns interest on interest, which is exactly what makes it grow slower than compound interest."}},
+ {"@type":"Question","name":"Is my data saved?","acceptedAnswer":{"@type":"Answer","text":"No. Everything runs in your browser and nothing is uploaded."}}
+]}
+</script>
+<style>
+  :root{--ink:#0f172a;--muted:#64748b;--brand:#2563eb;--brand-2:#0ea5e9;--ring:#e2e8f0;--soft:#f1f5f9;--card:#fff}
+  *{box-sizing:border-box}
+  body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;color:var(--ink);background:linear-gradient(180deg,#eef2ff,#f8fafc 240px);line-height:1.55}
+  .wrap{max-width:820px;margin:0 auto;padding:24px 16px 64px}
+  header.site{display:flex;align-items:center;gap:10px;padding:8px 0 18px}
+  header.site .logo{width:34px;height:34px;border-radius:9px;background:linear-gradient(135deg,var(--brand),var(--brand-2));display:grid;place-items:center;color:#fff;font-weight:800}
+  header.site a{color:inherit;text-decoration:none;font-weight:800;font-size:18px}
+  h1{font-size:28px;line-height:1.2;margin:6px 0 6px}
+  .sub{color:var(--muted);margin:0 0 18px}
+  .card{background:var(--card);border:1px solid var(--ring);border-radius:16px;padding:20px;box-shadow:0 6px 24px rgba(2,6,23,.06)}
+  .grid{display:grid;grid-template-columns:1fr 1fr 1fr;gap:14px}
+  @media(max-width:560px){.grid{grid-template-columns:1fr}}
+  label{display:block;font-size:13px;font-weight:600;color:#334155;margin:0 0 6px}
+  .field{position:relative}
+  .field .pre{position:absolute;left:12px;top:50%;transform:translateY(-50%);color:var(--muted);font-weight:600}
+  input[type=number]{width:100%;padding:12px 12px 12px 28px;border:1px solid var(--ring);border-radius:10px;font-size:16px;outline:none;background:#fff}
+  input.no-pre{padding-left:12px}
+  input:focus{border-color:var(--brand);box-shadow:0 0 0 3px rgba(37,99,235,.15)}
+  .result{margin-top:18px;background:linear-gradient(135deg,#eff6ff,#ecfeff);border:1px solid #dbeafe;border-radius:14px;padding:20px;text-align:center}
+  .result .big{font-size:34px;font-weight:800;color:var(--brand)}
+  .result .label{color:var(--muted);font-size:14px;margin-top:2px}
+  .stats{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin-top:16px}
+  @media(max-width:560px){.stats{grid-template-columns:1fr}}
+  .stat{background:var(--soft);border-radius:12px;padding:12px;text-align:center}
+  .stat .v{font-weight:800;font-size:18px}
+  .stat .k{font-size:12px;color:var(--muted)}
+  .adslot{margin:26px 0;min-height:90px;border:1px dashed var(--ring);border-radius:12px;display:grid;place-items:center;color:#64748b;font-size:13px;background:#fff}
+  .content h2{font-size:20px;margin:28px 0 8px}
+  .content p{color:#334155}
+  .faq details{border:1px solid var(--ring);border-radius:10px;padding:10px 14px;margin:8px 0;background:#fff}
+  .faq summary{font-weight:600;cursor:pointer}
+  .more{margin-top:24px;background:#fff;border:1px solid var(--ring);border-radius:12px;padding:14px 16px}
+  .more a{color:var(--brand);text-decoration:none;font-weight:600}
+  footer{margin-top:36px;color:var(--muted);font-size:13px;text-align:center}
+  footer a{color:var(--brand);text-decoration:none}
+</style>
+<script>window.ST_CUR=localStorage.getItem('stCur')||'$';</script>
+<style>.adslot{display:none}</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="site"><span class="logo">$</span><a href="index.html">SaveTill</a></header>
+  <script src="nav.js" defer></script>
+
+  <nav aria-label="Breadcrumb" style="font-size:13px;color:#64748b;margin:2px 0 10px"><a href="index.html" style="color:#2563eb;text-decoration:none">Home</a> &rsaquo; <span>Simple Interest Calculator</span></nav>
+  <h1>Simple Interest Calculator</h1>
+  <p class="sub">Work out the interest and final amount on a simple-interest basis.</p>
+  <p style="font-size:12px;color:#64748b;margin:-10px 0 16px">Last updated: June 2026 · Reviewed by Yuki Aoki · SaveTill</p>
+
+  <div class="adslot"></div>
+
+  <div class="card">
+    <div class="grid">
+      <div>
+        <label for="principal">Principal</label>
+        <div class="field"><span class="pre">$</span><input id="principal" type="number" min="0" step="any" value="5000"></div>
+      </div>
+      <div>
+        <label for="rate">Annual rate %</label>
+        <div class="field"><input class="no-pre" id="rate" type="number" min="0" step="any" value="5"></div>
+      </div>
+      <div>
+        <label for="years">Time (years)</label>
+        <div class="field"><input class="no-pre" id="years" type="number" min="0" step="any" value="3"></div>
+      </div>
+    </div>
+
+    <div class="result">
+      <div class="big" id="totalBig">—</div>
+      <div class="label">Final amount</div>
+      <div class="stats">
+        <div class="stat"><div class="v" id="principalOut">—</div><div class="k">Principal</div></div>
+        <div class="stat"><div class="v" id="interest">—</div><div class="k">Interest earned</div></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="adslot"></div>
+
+  <div class="content">
+    <h2>How to calculate simple interest</h2>
+    <p>Simple interest is the easiest type of interest to work out. Multiply the <strong>principal</strong> (the starting amount) by the annual <strong>rate</strong> as a decimal, then by the <strong>time</strong> in years. Add the interest to the principal to get the final amount. Unlike compound interest, simple interest is only ever calculated on the original principal — never on interest already earned.</p>
+
+    <h2>The formula</h2>
+    <p style="background:#f8fafc;border:1px solid #e2e8f0;border-radius:10px;padding:14px 16px;text-align:center;font-size:16px">Interest = Principal × Rate × Time　(I = P × r × t)</p>
+    <p>The rate is a decimal (5% = 0.05) and time is in years (six months = 0.5). The final amount is simply <em>P + I</em>.</p>
+
+    <h2>Worked examples</h2>
+    <ul>
+      <li><strong>$5,000</strong> at <strong>5%</strong> for <strong>3 years</strong>: 5,000 × 0.05 × 3 = <strong>$750</strong> interest → final amount <strong>$5,750</strong>.</li>
+      <li><strong>$8,000</strong> at <strong>4%</strong> for <strong>5 years</strong>: 8,000 × 0.04 × 5 = <strong>$1,600</strong> interest → final amount <strong>$9,600</strong>.</li>
+    </ul>
+
+    <h2>Simple vs compound interest</h2>
+    <p>Because simple interest never earns interest on interest, it falls behind compound interest over time. On <strong>$10,000 at 6% for 10 years</strong>, simple interest earns <strong>$6,000</strong>, while compound interest earns about <strong>$7,908</strong> — nearly $1,900 more from the same rate. The longer the period, the wider the gap.</p>
+
+    <h2>Solving for rate or time</h2>
+    <p>You can rearrange the formula: <strong>rate = Interest ÷ (P × t)</strong> and <strong>time = Interest ÷ (P × r)</strong>. That's handy when you know how much interest you paid or earned and want to back out the rate.</p>
+
+    <h2>Common mistakes to avoid</h2>
+    <p>Entering the rate as a whole number in a formula instead of a decimal (use 0.05, not 5). Mixing up months and years — convert months to a fraction of a year. Assuming a savings account uses simple interest; most use compound. Forgetting that simple interest ignores any extra deposits or withdrawals.</p>
+
+    <h2>Frequently asked questions</h2>
+    <div class="faq">
+      <details><summary>What is 5% simple interest on $5,000 for 3 years?</summary><p>$5,000 × 0.05 × 3 = $750 interest, for a final amount of $5,750.</p></details>
+      <details><summary>How is this different from compound interest?</summary><p>Compound interest also earns interest on past interest, so over time it produces more than simple interest at the same rate.</p></details>
+      <details><summary>When is simple interest used?</summary><p>Some short-term and car loans, certain bonds, and informal loans. Savings and most long-term investments use compound interest.</p></details>
+      <details><summary>Can I solve for the rate or time?</summary><p>Yes. rate = Interest ÷ (P × t); time = Interest ÷ (P × r).</p></details>
+      <details><summary>How do I enter six months?</summary><p>As 0.5 in the years field. Any fraction of a year works.</p></details>
+      <details><summary>Does it compound?</summary><p>No — simple interest never earns interest on interest, which is why it grows slower.</p></details>
+      <details><summary>Is my data saved?</summary><p>No. Everything runs in your browser; nothing is uploaded.</p></details>
+    </div>
+
+    <div class="more">
+      🔗 More saving &amp; investing tools: <a href="index.html">Savings Goal →</a> &nbsp;·&nbsp; <a href="compound-interest.html">Compound Interest →</a> &nbsp;·&nbsp; <a href="roi-calculator.html">ROI →</a> &nbsp;·&nbsp; <a href="index.html">All tools →</a>
+    </div>
+  </div>
+
+  <footer>
+    <p><a href="index.html">Home</a> · <a href="about.html">About</a> · <a href="privacy.html">Privacy Policy</a> · <a href="contact.html">Contact</a></p>
+    <p>© <span id="yr"></span> SaveTill. Free money calculators.</p>
+  </footer>
+</div>
+
+<script>
+  document.getElementById('yr').textContent=new Date().getFullYear();
+  ['principal','rate','years'].forEach(function(id){document.getElementById(id).addEventListener('input',calc);});
+  function fmt(n){return (window.ST_CUR||'$')+(Math.round(n*100)/100).toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2});}
+  function calc(){
+    var p=parseFloat(document.getElementById('principal').value)||0;
+    var r=(parseFloat(document.getElementById('rate').value)||0)/100;
+    var t=parseFloat(document.getElementById('years').value)||0;
+    var interest=p*r*t;
+    document.getElementById('totalBig').textContent=fmt(p+interest);
+    document.getElementById('principalOut').textContent=fmt(p);
+    document.getElementById('interest').textContent=fmt(interest);
+  }
+  calc();
+</script>
+</body>
+</html>

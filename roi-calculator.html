@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ROI Calculator – Return on Investment | SaveTill</title>
+<meta name="description" content="Free ROI calculator. Work out your return on investment, total profit, and annualized return from the amount you invested and what it's now worth.">
+<meta name="robots" content="index, follow">
+<meta name="google-site-verification" content="BuUxXVAO_NKIyF4n6360b5zCXGABFgr4TGQgTNRMU44" />
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-5609323917031315" crossorigin="anonymous"></script>
+<link rel="canonical" href="https://savetill.net/roi-calculator">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://savetill.net/"},{"@type":"ListItem","position":2,"name":"ROI Calculator"}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"ROI Calculator","url":"https://savetill.net/roi-calculator","applicationCategory":"FinanceApplication","operatingSystem":"Any","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"author":{"@type":"Person","name":"Yuki Aoki","url":"https://savetill.net/about"},"reviewedBy":{"@type":"Person","name":"Yuki Aoki"},"dateModified":"2026-06-30","publisher":{"@type":"Organization","name":"SaveTill"}}</script>
+<meta property="og:title" content="ROI Calculator – Return on Investment">
+<meta property="og:description" content="Calculate ROI, profit, and annualized return.">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://savetill.net/og-image.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://savetill.net/og-image.png">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[
+ {"@type":"Question","name":"How do I calculate ROI?","acceptedAnswer":{"@type":"Answer","text":"Subtract the amount invested from the final value to get profit, divide by the amount invested, and multiply by 100. ROI = (final - invested) / invested x 100."}},
+ {"@type":"Question","name":"What is annualized ROI?","acceptedAnswer":{"@type":"Answer","text":"Annualized ROI spreads the total return evenly across the holding period, so you can compare investments held for different lengths of time."}},
+ {"@type":"Question","name":"What is a good ROI?","acceptedAnswer":{"@type":"Answer","text":"It depends on the risk and the asset. Long-term stock market returns have averaged roughly 7-10% per year before inflation, but individual results vary widely."}},
+ {"@type":"Question","name":"Can ROI be negative?","acceptedAnswer":{"@type":"Answer","text":"Yes. If the final value is less than the amount invested, your ROI and profit are negative, meaning a loss."}},
+ {"@type":"Question","name":"Why is total ROI different from annualized ROI?","acceptedAnswer":{"@type":"Answer","text":"Total ROI is the whole gain over the entire period. Annualized ROI converts it to an equivalent yearly rate, so a 30% gain over 3 years is about 9.1% a year, but over 10 years only about 2.7% a year."}},
+ {"@type":"Question","name":"Does ROI account for fees or taxes?","acceptedAnswer":{"@type":"Answer","text":"Not automatically. For a true picture, use the net amount invested (including fees) and the after-tax final value."}},
+ {"@type":"Question","name":"Does ROI measure risk?","acceptedAnswer":{"@type":"Answer","text":"No. ROI shows return but says nothing about how risky the investment was. A high ROI from a volatile bet is not the same as a steady, lower-risk return."}},
+ {"@type":"Question","name":"Is my data saved?","acceptedAnswer":{"@type":"Answer","text":"No. Everything runs in your browser and nothing is uploaded."}}
+]}
+</script>
+<style>
+  :root{--ink:#0f172a;--muted:#64748b;--brand:#2563eb;--brand-2:#0ea5e9;--good:#16a34a;--bad:#dc2626;--ring:#e2e8f0;--soft:#f1f5f9;--card:#fff}
+  *{box-sizing:border-box}
+  body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;color:var(--ink);background:linear-gradient(180deg,#eef2ff,#f8fafc 240px);line-height:1.55}
+  .wrap{max-width:820px;margin:0 auto;padding:24px 16px 64px}
+  header.site{display:flex;align-items:center;gap:10px;padding:8px 0 18px}
+  header.site .logo{width:34px;height:34px;border-radius:9px;background:linear-gradient(135deg,var(--brand),var(--brand-2));display:grid;place-items:center;color:#fff;font-weight:800}
+  header.site a{color:inherit;text-decoration:none;font-weight:800;font-size:18px}
+  h1{font-size:28px;line-height:1.2;margin:6px 0 6px}
+  .sub{color:var(--muted);margin:0 0 18px}
+  .card{background:var(--card);border:1px solid var(--ring);border-radius:16px;padding:20px;box-shadow:0 6px 24px rgba(2,6,23,.06)}
+  .grid{display:grid;grid-template-columns:1fr 1fr 1fr;gap:14px}
+  @media(max-width:560px){.grid{grid-template-columns:1fr}}
+  label{display:block;font-size:13px;font-weight:600;color:#334155;margin:0 0 6px}
+  .field{position:relative}
+  .field .pre{position:absolute;left:12px;top:50%;transform:translateY(-50%);color:var(--muted);font-weight:600}
+  input[type=number]{width:100%;padding:12px 12px 12px 28px;border:1px solid var(--ring);border-radius:10px;font-size:16px;outline:none;background:#fff}
+  input.no-pre{padding-left:12px}
+  input:focus{border-color:var(--brand);box-shadow:0 0 0 3px rgba(37,99,235,.15)}
+  .hint{font-size:12px;color:var(--muted);margin-top:4px}
+  .result{margin-top:18px;background:linear-gradient(135deg,#eff6ff,#ecfeff);border:1px solid #dbeafe;border-radius:14px;padding:20px;text-align:center}
+  .result .big{font-size:34px;font-weight:800;color:var(--brand)}
+  .result .label{color:var(--muted);font-size:14px;margin-top:2px}
+  .stats{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin-top:16px}
+  @media(max-width:560px){.stats{grid-template-columns:1fr}}
+  .stat{background:var(--soft);border-radius:12px;padding:12px;text-align:center}
+  .stat .v{font-weight:800;font-size:18px}
+  .stat .k{font-size:12px;color:var(--muted)}
+  .adslot{margin:26px 0;min-height:90px;border:1px dashed var(--ring);border-radius:12px;display:grid;place-items:center;color:#64748b;font-size:13px;background:#fff}
+  .content h2{font-size:20px;margin:28px 0 8px}
+  .content p{color:#334155}
+  .faq details{border:1px solid var(--ring);border-radius:10px;padding:10px 14px;margin:8px 0;background:#fff}
+  .faq summary{font-weight:600;cursor:pointer}
+  .more{margin-top:24px;background:#fff;border:1px solid var(--ring);border-radius:12px;padding:14px 16px}
+  .more a{color:var(--brand);text-decoration:none;font-weight:600}
+  footer{margin-top:36px;color:var(--muted);font-size:13px;text-align:center}
+  footer a{color:var(--brand);text-decoration:none}
+  .disclaimer{font-size:12px;color:#64748b;margin-top:8px}
+</style>
+<script>window.ST_CUR=localStorage.getItem('stCur')||'$';</script>
+<style>.adslot{display:none}</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="site"><span class="logo">$</span><a href="index.html">SaveTill</a></header>
+  <script src="nav.js" defer></script>
+
+  <nav aria-label="Breadcrumb" style="font-size:13px;color:#64748b;margin:2px 0 10px"><a href="index.html" style="color:#2563eb;text-decoration:none">Home</a> &rsaquo; <span>ROI Calculator</span></nav>
+  <h1>ROI Calculator</h1>
+  <p class="sub">Work out your return on investment, profit, and annualized return.</p>
+  <p style="font-size:12px;color:#64748b;margin:-10px 0 16px">Last updated: June 2026 · Reviewed by Yuki Aoki · SaveTill</p>
+
+  <div class="adslot"></div>
+
+  <div class="card">
+    <div class="grid">
+      <div>
+        <label for="invested">Amount invested</label>
+        <div class="field"><span class="pre">$</span><input id="invested" type="number" min="0" step="any" value="10000"></div>
+      </div>
+      <div>
+        <label for="final">Final value</label>
+        <div class="field"><span class="pre">$</span><input id="final" type="number" min="0" step="any" value="13000"></div>
+      </div>
+      <div>
+        <label for="years">Years held (optional)</label>
+        <div class="field"><input class="no-pre" id="years" type="number" min="0" step="any" value="3"></div>
+        <div class="hint">For annualized return</div>
+      </div>
+    </div>
+
+    <div class="result">
+      <div class="big" id="roiBig">—</div>
+      <div class="label">Total ROI</div>
+      <div class="stats">
+        <div class="stat"><div class="v" id="profit">—</div><div class="k">Total profit</div></div>
+        <div class="stat"><div class="v" id="annual">—</div><div class="k">Annualized ROI</div></div>
+      </div>
+    </div>
+    <div class="disclaimer">Estimate only, for general information. Not financial advice. Past performance does not guarantee future results.</div>
+  </div>
+
+  <div class="adslot"></div>
+
+  <div class="content">
+    <h2>How to calculate return on investment</h2>
+    <p>ROI shows how much you gained relative to what you put in. Subtract the amount invested from the final value to find your <strong>profit</strong>, divide by the amount invested, and multiply by 100. If you enter the years held, the calculator also shows the <strong>annualized</strong> return, which makes it easy to compare investments held for different periods.</p>
+
+    <h2>The formula</h2>
+    <p style="background:#f8fafc;border:1px solid #e2e8f0;border-radius:10px;padding:14px 16px;text-align:center;font-size:16px">ROI = (Final value − Amount invested) ÷ Amount invested × 100</p>
+    <p>For an annual figure, the annualized return is <em>(Final ÷ Invested)<sup>1/years</sup> − 1</em>.</p>
+
+    <h2>Worked example</h2>
+    <p>Invest <strong>$10,000</strong>, and it grows to <strong>$13,000</strong> over <strong>3 years</strong>:</p>
+    <ul>
+      <li>Profit: $13,000 − $10,000 = <strong>$3,000</strong></li>
+      <li>Total ROI: $3,000 ÷ $10,000 × 100 = <strong>+30%</strong></li>
+      <li>Annualized ROI: <strong>≈ +9.1% per year</strong></li>
+    </ul>
+
+    <h2>Why annualized ROI matters</h2>
+    <p>The same <strong>+30% total</strong> means very different things depending on time. Over 3 years it's about 9.1% a year; over <strong>10 years</strong> it's only about <strong>2.7% a year</strong>. Annualized ROI levels the playing field so you can compare a quick flip against a long-term hold fairly.</p>
+
+    <h2>ROI can be negative</h2>
+    <p>If the final value is below what you invested, ROI is a loss. Putting in <strong>$5,000</strong> and ending with <strong>$4,000</strong> is a <strong>−20% ROI</strong> (a −$1,000 profit). The calculator shows losses in red.</p>
+
+    <h2>Key terms &amp; limitations</h2>
+    <p><strong>Amount invested</strong> — your total cost, ideally including fees. <strong>Final value</strong> — what it's worth now or when sold, ideally after taxes. <strong>Annualized return</strong> — the equivalent steady yearly rate. ROI is simple and useful, but it <strong>ignores risk, fees, taxes, and the timing of cash flows</strong> unless you build them into the numbers you enter.</p>
+
+    <h2>Common mistakes to avoid</h2>
+    <p>Comparing investments by total ROI when they were held for different lengths of time (use annualized instead). Leaving out fees and taxes, which inflates the result. Treating a high ROI as "good" without considering how much risk was taken. Forgetting that past performance doesn't predict future returns.</p>
+
+    <h2>Frequently asked questions</h2>
+    <div class="faq">
+      <details><summary>What's a good ROI?</summary><p>It depends on the risk and the asset. Long-term stock market returns have averaged roughly 7-10% per year before inflation, but individual results vary widely.</p></details>
+      <details><summary>Can ROI be negative?</summary><p>Yes. If the final value is less than the amount invested, your ROI and profit are negative — a loss.</p></details>
+      <details><summary>Why is total ROI different from annualized?</summary><p>Total ROI is the whole gain; annualized converts it to a yearly rate. 30% over 3 years ≈ 9.1%/yr, but over 10 years ≈ 2.7%/yr.</p></details>
+      <details><summary>Does ROI include fees or taxes?</summary><p>Not automatically. Use your net cost and after-tax final value for a true figure.</p></details>
+      <details><summary>Does ROI measure risk?</summary><p>No. It shows return only. A high ROI from a volatile bet isn't the same as a steady, lower-risk return.</p></details>
+      <details><summary>How do I get an annualized figure?</summary><p>Enter the years held and the calculator computes it: (Final ÷ Invested)^(1/years) − 1.</p></details>
+      <details><summary>Is my data saved?</summary><p>No. Everything runs in your browser; nothing is uploaded.</p></details>
+    </div>
+
+    <div class="more">
+      🔗 More saving &amp; investing tools: <a href="index.html">Savings Goal →</a> &nbsp;·&nbsp; <a href="compound-interest.html">Compound Interest →</a> &nbsp;·&nbsp; <a href="simple-interest-calculator.html">Simple Interest →</a> &nbsp;·&nbsp; <a href="position-size-calculator.html">Position Size →</a> &nbsp;·&nbsp; <a href="crypto-profit-calculator.html">Crypto Profit →</a> &nbsp;·&nbsp; <a href="index.html">All tools →</a>
+    </div>
+  </div>
+
+  <footer>
+    <p><a href="index.html">Home</a> · <a href="about.html">About</a> · <a href="privacy.html">Privacy Policy</a> · <a href="contact.html">Contact</a></p>
+    <p>© <span id="yr"></span> SaveTill. Free money calculators.</p>
+  </footer>
+</div>
+
+<script>
+  document.getElementById('yr').textContent=new Date().getFullYear();
+  ['invested','final','years'].forEach(function(id){document.getElementById(id).addEventListener('input',calc);});
+  function fmt(n){return (window.ST_CUR||'$')+Math.round(n).toLocaleString('en-US');}
+  function pct(n){return (Math.round(n*100)/100)+'%';}
+  function calc(){
+    var inv=parseFloat(document.getElementById('invested').value)||0;
+    var fin=parseFloat(document.getElementById('final').value)||0;
+    var years=parseFloat(document.getElementById('years').value)||0;
+    var profit=fin-inv;
+    var roiEl=document.getElementById('roiBig');
+    if(inv<=0){roiEl.textContent='—';document.getElementById('profit').textContent='—';document.getElementById('annual').textContent='—';return;}
+    var roi=profit/inv*100;
+    roiEl.textContent=(roi>=0?'+':'')+pct(roi);
+    roiEl.style.color=roi>=0?'var(--good)':'var(--bad)';
+    document.getElementById('profit').textContent=(profit>=0?'+':'')+fmt(profit);
+    if(years>0&&fin>0){
+      var ann=(Math.pow(fin/inv,1/years)-1)*100;
+      document.getElementById('annual').textContent=(ann>=0?'+':'')+pct(ann);
+    }else{document.getElementById('annual').textContent='—';}
+  }
+  calc();
+</script>
+</body>
+</html>

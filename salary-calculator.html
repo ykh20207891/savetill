@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Salary Calculator – Hourly to Annual Pay | SaveTill</title>
+<meta name="description" content="Free salary calculator. Convert hourly wage to annual, monthly, weekly, and daily pay. Enter your hours per week and weeks per year.">
+<meta name="robots" content="index, follow">
+<meta name="google-site-verification" content="BuUxXVAO_NKIyF4n6360b5zCXGABFgr4TGQgTNRMU44" />
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-5609323917031315" crossorigin="anonymous"></script>
+<link rel="canonical" href="https://savetill.net/salary-calculator">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://savetill.net/"},{"@type":"ListItem","position":2,"name":"Salary Calculator"}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"Salary Calculator","url":"https://savetill.net/salary-calculator","applicationCategory":"FinanceApplication","operatingSystem":"Any","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"author":{"@type":"Person","name":"Yuki Aoki","url":"https://savetill.net/about"},"reviewedBy":{"@type":"Person","name":"Yuki Aoki"},"dateModified":"2026-06-30","publisher":{"@type":"Organization","name":"SaveTill"}}</script>
+<meta property="og:title" content="Salary Calculator – Hourly to Annual Pay">
+<meta property="og:description" content="Convert hourly wage to annual, monthly, and weekly pay.">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://savetill.net/og-image.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://savetill.net/og-image.png">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[
+ {"@type":"Question","name":"How do I convert hourly pay to annual salary?","acceptedAnswer":{"@type":"Answer","text":"Multiply your hourly wage by the hours you work per week, then by the number of weeks you work per year. For example, $25/hr x 40 hours x 52 weeks = $52,000 per year."}},
+ {"@type":"Question","name":"Is this gross or net pay?","acceptedAnswer":{"@type":"Answer","text":"It calculates gross pay, before taxes and deductions. Your take-home pay will be lower depending on your tax situation."}},
+ {"@type":"Question","name":"How many work hours are in a year?","acceptedAnswer":{"@type":"Answer","text":"A standard full-time year is 40 hours x 52 weeks = 2,080 hours. Using fewer weeks (for unpaid leave) lowers that total."}},
+ {"@type":"Question","name":"How do I convert an annual salary back to an hourly wage?","acceptedAnswer":{"@type":"Answer","text":"Divide the annual salary by the hours you work per year. For example, $52,000 / 2,080 hours = $25 per hour."}},
+ {"@type":"Question","name":"Does this include overtime or bonuses?","acceptedAnswer":{"@type":"Answer","text":"No. It assumes a steady hourly rate. Add overtime, bonuses, or commission separately."}},
+ {"@type":"Question","name":"How do I handle part-time hours?","acceptedAnswer":{"@type":"Answer","text":"Just enter your actual hours per week and weeks per year. The calculator scales the annual figure accordingly."}},
+ {"@type":"Question","name":"Is my data saved?","acceptedAnswer":{"@type":"Answer","text":"No. Everything runs in your browser and nothing is uploaded."}}
+]}
+</script>
+<style>
+  :root{--ink:#0f172a;--muted:#64748b;--brand:#2563eb;--brand-2:#0ea5e9;--ring:#e2e8f0;--soft:#f1f5f9;--card:#fff}
+  *{box-sizing:border-box}
+  body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;color:var(--ink);background:linear-gradient(180deg,#eef2ff,#f8fafc 240px);line-height:1.55}
+  .wrap{max-width:820px;margin:0 auto;padding:24px 16px 64px}
+  header.site{display:flex;align-items:center;gap:10px;padding:8px 0 18px}
+  header.site .logo{width:34px;height:34px;border-radius:9px;background:linear-gradient(135deg,var(--brand),var(--brand-2));display:grid;place-items:center;color:#fff;font-weight:800}
+  header.site a{color:inherit;text-decoration:none;font-weight:800;font-size:18px}
+  h1{font-size:28px;line-height:1.2;margin:6px 0 6px}
+  .sub{color:var(--muted);margin:0 0 18px}
+  .card{background:var(--card);border:1px solid var(--ring);border-radius:16px;padding:20px;box-shadow:0 6px 24px rgba(2,6,23,.06)}
+  .grid{display:grid;grid-template-columns:1fr 1fr 1fr;gap:14px}
+  @media(max-width:560px){.grid{grid-template-columns:1fr}}
+  label{display:block;font-size:13px;font-weight:600;color:#334155;margin:0 0 6px}
+  .field{position:relative}
+  .field .pre{position:absolute;left:12px;top:50%;transform:translateY(-50%);color:var(--muted);font-weight:600}
+  input[type=number]{width:100%;padding:12px 12px 12px 28px;border:1px solid var(--ring);border-radius:10px;font-size:16px;outline:none;background:#fff}
+  input.no-pre{padding-left:12px}
+  input:focus{border-color:var(--brand);box-shadow:0 0 0 3px rgba(37,99,235,.15)}
+  .result{margin-top:18px;background:linear-gradient(135deg,#eff6ff,#ecfeff);border:1px solid #dbeafe;border-radius:14px;padding:20px;text-align:center}
+  .result .big{font-size:34px;font-weight:800;color:var(--brand)}
+  .result .label{color:var(--muted);font-size:14px;margin-top:2px}
+  .stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:16px}
+  @media(max-width:560px){.stats{grid-template-columns:1fr}}
+  .stat{background:var(--soft);border-radius:12px;padding:12px;text-align:center}
+  .stat .v{font-weight:800;font-size:18px}
+  .stat .k{font-size:12px;color:var(--muted)}
+  .adslot{margin:26px 0;min-height:90px;border:1px dashed var(--ring);border-radius:12px;display:grid;place-items:center;color:#64748b;font-size:13px;background:#fff}
+  .content h2{font-size:20px;margin:28px 0 8px}
+  .content p{color:#334155}
+  .faq details{border:1px solid var(--ring);border-radius:10px;padding:10px 14px;margin:8px 0;background:#fff}
+  .faq summary{font-weight:600;cursor:pointer}
+  .more{margin-top:24px;background:#fff;border:1px solid var(--ring);border-radius:12px;padding:14px 16px}
+  .more a{color:var(--brand);text-decoration:none;font-weight:600}
+  footer{margin-top:36px;color:var(--muted);font-size:13px;text-align:center}
+  footer a{color:var(--brand);text-decoration:none}
+  .disclaimer{font-size:12px;color:#64748b;margin-top:8px}
+</style>
+<script>window.ST_CUR=localStorage.getItem('stCur')||'$';</script>
+<style>.adslot{display:none}</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="site"><span class="logo">$</span><a href="index.html">SaveTill</a></header>
+  <script src="nav.js" defer></script>
+
+  <nav aria-label="Breadcrumb" style="font-size:13px;color:#64748b;margin:2px 0 10px"><a href="index.html" style="color:#2563eb;text-decoration:none">Home</a> &rsaquo; <span>Salary Calculator</span></nav>
+  <h1>Salary Calculator</h1>
+  <p class="sub">Convert an hourly wage into annual, monthly, biweekly, and weekly pay.</p>
+  <p style="font-size:12px;color:#64748b;margin:-10px 0 16px">Last updated: June 2026 · Reviewed by Yuki Aoki · SaveTill</p>
+
+  <div class="adslot"></div>
+
+  <div class="card">
+    <div class="grid">
+      <div>
+        <label for="wage">Hourly wage</label>
+        <div class="field"><span class="pre">$</span><input id="wage" type="number" min="0" step="any" value="25"></div>
+      </div>
+      <div>
+        <label for="hours">Hours per week</label>
+        <div class="field"><input class="no-pre" id="hours" type="number" min="0" step="any" value="40"></div>
+      </div>
+      <div>
+        <label for="weeks">Weeks per year</label>
+        <div class="field"><input class="no-pre" id="weeks" type="number" min="1" step="any" value="52"></div>
+      </div>
+    </div>
+
+    <div class="result">
+      <div class="big" id="annualBig">—</div>
+      <div class="label">Annual salary (gross)</div>
+      <div class="stats">
+        <div class="stat"><div class="v" id="monthly">—</div><div class="k">Per month</div></div>
+        <div class="stat"><div class="v" id="biweekly">—</div><div class="k">Every 2 weeks</div></div>
+        <div class="stat"><div class="v" id="weekly">—</div><div class="k">Per week</div></div>
+      </div>
+    </div>
+    <div class="disclaimer">Gross pay before taxes and deductions. Your take-home pay will be lower.</div>
+  </div>
+
+  <div class="adslot"></div>
+
+  <div class="content">
+    <h2>How to convert hourly pay to a salary</h2>
+    <p>Multiply your hourly wage by the hours you work each week, then by the weeks you work per year. The calculator also breaks the annual figure down into monthly, biweekly, and weekly pay so you can plan around real pay periods. All figures are <strong>gross</strong> — before tax and deductions.</p>
+
+    <h2>The formula</h2>
+    <p style="background:#f8fafc;border:1px solid #e2e8f0;border-radius:10px;padding:14px 16px;text-align:center;font-size:16px">Annual = Hourly wage × Hours per week × Weeks per year</p>
+    <p>Monthly is the annual figure ÷ 12, biweekly is ÷ 26, and weekly is ÷ 52 (or wage × hours).</p>
+
+    <h2>Worked example</h2>
+    <p><strong>$25/hour</strong>, <strong>40 hours/week</strong>, <strong>52 weeks/year</strong>:</p>
+    <ul>
+      <li>Annual (gross): 25 × 40 × 52 = <strong>$52,000</strong></li>
+      <li>Per month: <strong>≈ $4,333</strong> · Every 2 weeks: <strong>$2,000</strong> · Per week: <strong>$1,000</strong></li>
+    </ul>
+
+    <h2>Going the other way</h2>
+    <p>To turn a salary back into an hourly rate, divide by the hours you work in a year. A $52,000 salary ÷ 2,080 hours (40 × 52) = <strong>$25/hour</strong>. This is handy for comparing a salaried offer against hourly or contract work.</p>
+
+    <h2>Why weeks per year matters</h2>
+    <p>Full-time is often assumed to be 52 weeks, but unpaid leave means fewer paid weeks. Lowering the weeks-per-year field gives a more realistic annual figure — for example, 50 paid weeks at $25 × 40 is $50,000, not $52,000.</p>
+
+    <h2>Common mistakes to avoid</h2>
+    <p>Treating gross pay as take-home — taxes and deductions reduce it. Forgetting unpaid weeks off. Comparing a salaried role to hourly work without converting to the same basis. Leaving out overtime, bonuses, or commission, which this tool doesn't include.</p>
+
+    <h2>Frequently asked questions</h2>
+    <div class="faq">
+      <details><summary>What's a typical full-time assumption?</summary><p>40 hours per week for 52 weeks a year, which is 2,080 working hours.</p></details>
+      <details><summary>Is this gross or net pay?</summary><p>Gross — before tax and deductions. Your take-home pay will be lower depending on your tax situation.</p></details>
+      <details><summary>How do I convert a salary back to hourly?</summary><p>Divide the annual salary by your hours per year. $52,000 ÷ 2,080 = $25/hour.</p></details>
+      <details><summary>Does this include overtime or bonuses?</summary><p>No. It assumes a steady hourly rate. Add those separately if needed.</p></details>
+      <details><summary>How do I handle part-time hours?</summary><p>Enter your real hours per week and weeks per year — the annual figure scales automatically.</p></details>
+      <details><summary>Is my data saved?</summary><p>No. Everything runs in your browser; nothing is uploaded.</p></details>
+    </div>
+
+    <div class="more">
+      🔗 More budget tools: <a href="budget-calculator.html">50/30/20 Budget →</a> &nbsp;·&nbsp; <a href="net-worth-calculator.html">Net Worth →</a> &nbsp;·&nbsp; <a href="pay-raise-calculator.html">Pay Raise →</a> &nbsp;·&nbsp; <a href="index.html">All tools →</a>
+    </div>
+  </div>
+
+  <footer>
+    <p><a href="index.html">Home</a> · <a href="about.html">About</a> · <a href="privacy.html">Privacy Policy</a> · <a href="contact.html">Contact</a></p>
+    <p>© <span id="yr"></span> SaveTill. Free money calculators.</p>
+  </footer>
+</div>
+
+<script>
+  document.getElementById('yr').textContent=new Date().getFullYear();
+  ['wage','hours','weeks'].forEach(function(id){document.getElementById(id).addEventListener('input',calc);});
+  function fmt(n){return (window.ST_CUR||'$')+Math.round(n).toLocaleString('en-US');}
+  function calc(){
+    var w=parseFloat(document.getElementById('wage').value)||0;
+    var h=parseFloat(document.getElementById('hours').value)||0;
+    var wk=parseFloat(document.getElementById('weeks').value)||0;
+    var annual=w*h*wk;
+    document.getElementById('annualBig').textContent=fmt(annual);
+    document.getElementById('monthly').textContent=fmt(annual/12);
+    document.getElementById('biweekly').textContent=fmt(annual/26);
+    document.getElementById('weekly').textContent=fmt(wk>0?annual/wk:w*h);
+  }
+  calc();
+</script>
+</body>
+</html>

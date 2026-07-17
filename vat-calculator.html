@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>VAT Calculator – Add or Remove VAT | SaveTill</title>
+<meta name="description" content="Free VAT calculator. Add VAT to a net price or remove VAT from a gross total at any rate. Quick, accurate, and works for any country's VAT rate.">
+<meta name="robots" content="index, follow">
+<meta name="google-site-verification" content="BuUxXVAO_NKIyF4n6360b5zCXGABFgr4TGQgTNRMU44" />
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-5609323917031315" crossorigin="anonymous"></script>
+<link rel="canonical" href="https://savetill.net/vat-calculator">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://savetill.net/"},{"@type":"ListItem","position":2,"name":"VAT Calculator"}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"VAT Calculator","url":"https://savetill.net/vat-calculator","applicationCategory":"FinanceApplication","operatingSystem":"Any","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"author":{"@type":"Person","name":"Yuki Aoki","url":"https://savetill.net/about"},"reviewedBy":{"@type":"Person","name":"Yuki Aoki"},"dateModified":"2026-06-30","publisher":{"@type":"Organization","name":"SaveTill"}}</script>
+<meta property="og:title" content="VAT Calculator – Add or Remove VAT">
+<meta property="og:description" content="Add or remove VAT at any rate in seconds.">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://savetill.net/og-image.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://savetill.net/og-image.png">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[
+ {"@type":"Question","name":"How do I add VAT to a price?","acceptedAnswer":{"@type":"Answer","text":"Multiply the net price by the VAT rate divided by 100, then add it to the net price. For 20% VAT on 100: 100 + 20 = 120."}},
+ {"@type":"Question","name":"How do I remove VAT from a gross price?","acceptedAnswer":{"@type":"Answer","text":"Divide the gross amount by 1 plus the VAT rate as a decimal. For a 120 total at 20%: 120 / 1.20 = 100 net."}},
+ {"@type":"Question","name":"What is 20% VAT on $100?","acceptedAnswer":{"@type":"Answer","text":"The VAT is $20, making the gross total $120."}},
+ {"@type":"Question","name":"What is the difference between VAT and sales tax?","acceptedAnswer":{"@type":"Answer","text":"VAT is collected at each stage of the supply chain, while US sales tax is charged once at the final sale. For the shopper the final maths is the same."}},
+ {"@type":"Question","name":"Why do VAT rates differ?","acceptedAnswer":{"@type":"Answer","text":"Each country sets its own standard VAT rate, often with reduced rates for essentials like food or books. Enter the exact rate that applies."}},
+ {"@type":"Question","name":"What does VAT-inclusive mean?","acceptedAnswer":{"@type":"Answer","text":"A VAT-inclusive (gross) price already contains the VAT. Use Remove VAT to split it into the net price and the VAT amount."}},
+ {"@type":"Question","name":"Is my data saved?","acceptedAnswer":{"@type":"Answer","text":"No. Everything runs in your browser and nothing is uploaded."}}
+]}
+</script>
+<style>
+  :root{--ink:#0f172a;--muted:#64748b;--brand:#2563eb;--brand-2:#0ea5e9;--ring:#e2e8f0;--soft:#f1f5f9;--card:#fff}
+  *{box-sizing:border-box}
+  body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;color:var(--ink);background:linear-gradient(180deg,#eef2ff,#f8fafc 240px);line-height:1.55}
+  .wrap{max-width:820px;margin:0 auto;padding:24px 16px 64px}
+  header.site{display:flex;align-items:center;gap:10px;padding:8px 0 18px}
+  header.site .logo{width:34px;height:34px;border-radius:9px;background:linear-gradient(135deg,var(--brand),var(--brand-2));display:grid;place-items:center;color:#fff;font-weight:800}
+  header.site a{color:inherit;text-decoration:none;font-weight:800;font-size:18px}
+  h1{font-size:28px;line-height:1.2;margin:6px 0 6px}
+  .sub{color:var(--muted);margin:0 0 18px}
+  .card{background:var(--card);border:1px solid var(--ring);border-radius:16px;padding:20px;box-shadow:0 6px 24px rgba(2,6,23,.06)}
+  .toggle{display:flex;gap:8px;margin-bottom:16px}
+  .toggle button{flex:1;padding:10px;border:1px solid var(--ring);border-radius:10px;background:#fff;font-weight:700;cursor:pointer;font-size:14px}
+  .toggle button.active{background:var(--brand);color:#fff;border-color:var(--brand)}
+  .grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+  @media(max-width:560px){.grid{grid-template-columns:1fr}}
+  label{display:block;font-size:13px;font-weight:600;color:#334155;margin:0 0 6px}
+  .field{position:relative}
+  .field .pre{position:absolute;left:12px;top:50%;transform:translateY(-50%);color:var(--muted);font-weight:600}
+  input[type=number]{width:100%;padding:12px 12px 12px 28px;border:1px solid var(--ring);border-radius:10px;font-size:16px;outline:none;background:#fff}
+  input.no-pre{padding-left:12px}
+  input:focus{border-color:var(--brand);box-shadow:0 0 0 3px rgba(37,99,235,.15)}
+  .result{margin-top:18px;background:linear-gradient(135deg,#eff6ff,#ecfeff);border:1px solid #dbeafe;border-radius:14px;padding:20px;text-align:center}
+  .result .big{font-size:34px;font-weight:800;color:var(--brand)}
+  .result .label{color:var(--muted);font-size:14px;margin-top:2px}
+  .stats{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin-top:16px}
+  @media(max-width:560px){.stats{grid-template-columns:1fr}}
+  .stat{background:var(--soft);border-radius:12px;padding:12px;text-align:center}
+  .stat .v{font-weight:800;font-size:18px}
+  .stat .k{font-size:12px;color:var(--muted)}
+  .adslot{margin:26px 0;min-height:90px;border:1px dashed var(--ring);border-radius:12px;display:grid;place-items:center;color:#64748b;font-size:13px;background:#fff}
+  .content h2{font-size:20px;margin:28px 0 8px}
+  .content p{color:#334155}
+  .faq details{border:1px solid var(--ring);border-radius:10px;padding:10px 14px;margin:8px 0;background:#fff}
+  .faq summary{font-weight:600;cursor:pointer}
+  .more{margin-top:24px;background:#fff;border:1px solid var(--ring);border-radius:12px;padding:14px 16px}
+  .more a{color:var(--brand);text-decoration:none;font-weight:600}
+  footer{margin-top:36px;color:var(--muted);font-size:13px;text-align:center}
+  footer a{color:var(--brand);text-decoration:none}
+</style>
+<script>window.ST_CUR=localStorage.getItem('stCur')||'$';</script>
+<style>.adslot{display:none}</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="site"><span class="logo">$</span><a href="index.html">SaveTill</a></header>
+  <script src="nav.js" defer></script>
+
+  <nav aria-label="Breadcrumb" style="font-size:13px;color:#64748b;margin:2px 0 10px"><a href="index.html" style="color:#2563eb;text-decoration:none">Home</a> &rsaquo; <span>VAT Calculator</span></nav>
+  <h1>VAT Calculator</h1>
+  <p class="sub">Add VAT to a net price, or remove VAT from a gross total — at any rate.</p>
+  <p style="font-size:12px;color:#64748b;margin:-10px 0 16px">Last updated: June 2026 · Reviewed by Yuki Aoki · SaveTill</p>
+
+  <div class="adslot"></div>
+
+  <div class="card">
+    <div class="toggle">
+      <button id="modeAdd" class="active">Add VAT</button>
+      <button id="modeRemove">Remove VAT</button>
+    </div>
+    <div class="grid">
+      <div>
+        <label id="amtLabel" for="amount">Net price (excl. VAT)</label>
+        <div class="field"><span class="pre">$</span><input id="amount" type="number" min="0" step="any" value="100"></div>
+      </div>
+      <div>
+        <label for="rate">VAT rate %</label>
+        <div class="field"><input class="no-pre" id="rate" type="number" min="0" step="any" value="20"></div>
+      </div>
+    </div>
+
+    <div class="result">
+      <div class="big" id="big">—</div>
+      <div class="label" id="bigLabel">Gross price (incl. VAT)</div>
+      <div class="stats">
+        <div class="stat"><div class="v" id="net">—</div><div class="k">Net (excl. VAT)</div></div>
+        <div class="stat"><div class="v" id="vat">—</div><div class="k">VAT amount</div></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="adslot"></div>
+
+  <div class="content">
+    <h2>How to use the VAT calculator</h2>
+    <p>Choose <strong>"Add VAT"</strong> when you have a net price and want the VAT-inclusive total. Choose <strong>"Remove VAT"</strong> when you have a gross (VAT-inclusive) amount and want the net price and the VAT portion. Enter the amount and your country's VAT rate — for example 20% in the UK.</p>
+
+    <h2>The formulas</h2>
+    <p style="background:#f8fafc;border:1px solid #e2e8f0;border-radius:10px;padding:14px 16px;text-align:center;font-size:15px">Add VAT: Gross = Net × (1 + rate)　·　Remove VAT: Net = Gross ÷ (1 + rate)</p>
+
+    <h2>Worked example</h2>
+    <ul>
+      <li><strong>Add:</strong> $100 net at 20% → VAT <strong>$20</strong>, gross <strong>$120</strong>.</li>
+      <li><strong>Remove:</strong> $120 gross at 20% → net $120 ÷ 1.20 = <strong>$100</strong>, of which <strong>$20</strong> was VAT.</li>
+    </ul>
+
+    <h2>VAT vs sales tax</h2>
+    <p>VAT is collected in stages along the supply chain, while US-style sales tax is charged once at the final sale. For a shopper the end maths is the same — a percentage added to (or already inside) the price. VAT rates tend to be higher, often 15–25%, with reduced rates for essentials like food, children's items, or books.</p>
+
+    <h2>Common mistakes to avoid</h2>
+    <p>Subtracting the VAT percentage from the gross to "remove" it — you must divide by (1 + rate). Using the wrong country's rate. Forgetting reduced or zero rates that apply to certain goods.</p>
+
+    <h2>Frequently asked questions</h2>
+    <div class="faq">
+      <details><summary>What is 20% VAT on $100?</summary><p>$20, making the gross total $120.</p></details>
+      <details><summary>How do I work out the net from a gross price?</summary><p>Divide the gross by 1 plus the rate as a decimal. $120 ÷ 1.20 = $100 net.</p></details>
+      <details><summary>What's the difference between VAT and sales tax?</summary><p>VAT is collected at each stage; sales tax once at the final sale. The shopper's maths is the same.</p></details>
+      <details><summary>Why do rates differ?</summary><p>Each country sets its own standard rate, often with reduced rates for essentials.</p></details>
+      <details><summary>What does VAT-inclusive mean?</summary><p>The gross price already contains the VAT. Use Remove VAT to split it out.</p></details>
+      <details><summary>Is my data saved?</summary><p>No. Everything runs in your browser; nothing is uploaded.</p></details>
+    </div>
+
+    <div class="more">
+      🔗 More business tools: <a href="profit-margin-calculator.html">Profit Margin →</a> &nbsp;·&nbsp; <a href="markup-calculator.html">Markup →</a> &nbsp;·&nbsp; <a href="sales-tax-calculator.html">Sales Tax →</a> &nbsp;·&nbsp; <a href="index.html">All tools →</a>
+    </div>
+  </div>
+
+  <footer>
+    <p><a href="index.html">Home</a> · <a href="about.html">About</a> · <a href="privacy.html">Privacy Policy</a> · <a href="contact.html">Contact</a></p>
+    <p>© <span id="yr"></span> SaveTill. Free money calculators.</p>
+  </footer>
+</div>
+
+<script>
+  document.getElementById('yr').textContent=new Date().getFullYear();
+  var mode='add';
+  var bAdd=document.getElementById('modeAdd'),bRem=document.getElementById('modeRemove');
+  bAdd.addEventListener('click',function(){mode='add';bAdd.classList.add('active');bRem.classList.remove('active');document.getElementById('amtLabel').textContent='Net price (excl. VAT)';document.getElementById('bigLabel').textContent='Gross price (incl. VAT)';calc();});
+  bRem.addEventListener('click',function(){mode='remove';bRem.classList.add('active');bAdd.classList.remove('active');document.getElementById('amtLabel').textContent='Gross price (incl. VAT)';document.getElementById('bigLabel').textContent='Net price (excl. VAT)';calc();});
+  ['amount','rate'].forEach(function(id){document.getElementById(id).addEventListener('input',calc);});
+  function fmt(n){return (window.ST_CUR||'$')+(Math.round(n*100)/100).toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2});}
+  function calc(){
+    var amt=parseFloat(document.getElementById('amount').value)||0;
+    var rate=(parseFloat(document.getElementById('rate').value)||0)/100;
+    var net,vat;
+    if(mode==='add'){net=amt;vat=amt*rate;document.getElementById('big').textContent=fmt(amt+vat);}
+    else{net=amt/(1+rate);vat=amt-net;document.getElementById('big').textContent=fmt(net);}
+    document.getElementById('net').textContent=fmt(net);
+    document.getElementById('vat').textContent=fmt(vat);
+  }
+  calc();
+</script>
+</body>
+</html>

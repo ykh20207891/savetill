@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Inflation Calculator – Future Cost &amp; Buying Power | SaveTill</title>
+<meta name="description" content="Free inflation calculator. See what an amount will cost in the future and how much buying power your money loses at a given inflation rate.">
+<meta name="robots" content="index, follow">
+<meta name="google-site-verification" content="BuUxXVAO_NKIyF4n6360b5zCXGABFgr4TGQgTNRMU44" />
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-5609323917031315" crossorigin="anonymous"></script>
+<link rel="canonical" href="https://savetill.net/inflation-calculator">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://savetill.net/"},{"@type":"ListItem","position":2,"name":"Inflation Calculator"}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"Inflation Calculator","url":"https://savetill.net/inflation-calculator","applicationCategory":"FinanceApplication","operatingSystem":"Any","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"author":{"@type":"Person","name":"Yuki Aoki","url":"https://savetill.net/about"},"reviewedBy":{"@type":"Person","name":"Yuki Aoki"},"dateModified":"2026-06-30","publisher":{"@type":"Organization","name":"SaveTill"}}</script>
+<meta property="og:title" content="Inflation Calculator – Future Cost & Buying Power">
+<meta property="og:description" content="See how inflation changes prices and buying power over time.">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://savetill.net/og-image.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://savetill.net/og-image.png">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[
+ {"@type":"Question","name":"How does inflation affect my money?","acceptedAnswer":{"@type":"Answer","text":"Inflation raises prices over time, so the same amount of money buys less in the future. A fixed amount loses purchasing power each year."}},
+ {"@type":"Question","name":"How is future cost calculated?","acceptedAnswer":{"@type":"Answer","text":"Multiply today's amount by (1 + inflation rate) raised to the number of years. Buying power is today's amount divided by that same factor."}},
+ {"@type":"Question","name":"What inflation rate should I use?","acceptedAnswer":{"@type":"Answer","text":"Long-term averages are often around 2-3% per year in many developed economies, but it varies widely by country and period."}},
+ {"@type":"Question","name":"What is the difference between future cost and buying power?","acceptedAnswer":{"@type":"Answer","text":"Future cost is how much a thing priced at today's amount will cost later. Buying power is how much a fixed amount of cash held today will be worth in real terms later. They are two sides of the same coin."}},
+ {"@type":"Question","name":"What is the Rule of 70?","acceptedAnswer":{"@type":"Answer","text":"Divide 70 by the inflation rate to estimate the years for prices to double (and buying power to halve). At 3%, that's about 23 years."}},
+ {"@type":"Question","name":"How do I protect savings from inflation?","acceptedAnswer":{"@type":"Answer","text":"Aim for a return at or above the inflation rate. Cash left idle loses value, which is why many people invest rather than hold only cash."}},
+ {"@type":"Question","name":"Does this use a constant rate?","acceptedAnswer":{"@type":"Answer","text":"Yes. It assumes one steady inflation rate. Real inflation varies year to year, so treat the result as an estimate."}},
+ {"@type":"Question","name":"Is my data saved?","acceptedAnswer":{"@type":"Answer","text":"No. Everything runs in your browser and nothing is uploaded."}}
+]}
+</script>
+<style>
+  :root{--ink:#0f172a;--muted:#64748b;--brand:#2563eb;--brand-2:#0ea5e9;--ring:#e2e8f0;--soft:#f1f5f9;--card:#fff}
+  *{box-sizing:border-box}
+  body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;color:var(--ink);background:linear-gradient(180deg,#eef2ff,#f8fafc 240px);line-height:1.55}
+  .wrap{max-width:820px;margin:0 auto;padding:24px 16px 64px}
+  header.site{display:flex;align-items:center;gap:10px;padding:8px 0 18px}
+  header.site .logo{width:34px;height:34px;border-radius:9px;background:linear-gradient(135deg,var(--brand),var(--brand-2));display:grid;place-items:center;color:#fff;font-weight:800}
+  header.site a{color:inherit;text-decoration:none;font-weight:800;font-size:18px}
+  h1{font-size:28px;line-height:1.2;margin:6px 0 6px}
+  .sub{color:var(--muted);margin:0 0 18px}
+  .card{background:var(--card);border:1px solid var(--ring);border-radius:16px;padding:20px;box-shadow:0 6px 24px rgba(2,6,23,.06)}
+  .grid{display:grid;grid-template-columns:1fr 1fr 1fr;gap:14px}
+  @media(max-width:560px){.grid{grid-template-columns:1fr}}
+  label{display:block;font-size:13px;font-weight:600;color:#334155;margin:0 0 6px}
+  .field{position:relative}
+  .field .pre{position:absolute;left:12px;top:50%;transform:translateY(-50%);color:var(--muted);font-weight:600}
+  input[type=number]{width:100%;padding:12px 12px 12px 28px;border:1px solid var(--ring);border-radius:10px;font-size:16px;outline:none;background:#fff}
+  input.no-pre{padding-left:12px}
+  input:focus{border-color:var(--brand);box-shadow:0 0 0 3px rgba(37,99,235,.15)}
+  .result{margin-top:18px;background:linear-gradient(135deg,#eff6ff,#ecfeff);border:1px solid #dbeafe;border-radius:14px;padding:20px;text-align:center}
+  .result .big{font-size:34px;font-weight:800;color:var(--brand)}
+  .result .label{color:var(--muted);font-size:14px;margin-top:2px}
+  .stats{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin-top:16px}
+  @media(max-width:560px){.stats{grid-template-columns:1fr}}
+  .stat{background:var(--soft);border-radius:12px;padding:12px;text-align:center}
+  .stat .v{font-weight:800;font-size:18px}
+  .stat .k{font-size:12px;color:var(--muted)}
+  .adslot{margin:26px 0;min-height:90px;border:1px dashed var(--ring);border-radius:12px;display:grid;place-items:center;color:#64748b;font-size:13px;background:#fff}
+  .content h2{font-size:20px;margin:28px 0 8px}
+  .content p{color:#334155}
+  .faq details{border:1px solid var(--ring);border-radius:10px;padding:10px 14px;margin:8px 0;background:#fff}
+  .faq summary{font-weight:600;cursor:pointer}
+  .more{margin-top:24px;background:#fff;border:1px solid var(--ring);border-radius:12px;padding:14px 16px}
+  .more a{color:var(--brand);text-decoration:none;font-weight:600}
+  footer{margin-top:36px;color:var(--muted);font-size:13px;text-align:center}
+  footer a{color:var(--brand);text-decoration:none}
+  .disclaimer{font-size:12px;color:#64748b;margin-top:8px}
+</style>
+<script>window.ST_CUR=localStorage.getItem('stCur')||'$';</script>
+<style>.adslot{display:none}</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="site"><span class="logo">$</span><a href="index.html">SaveTill</a></header>
+  <script src="nav.js" defer></script>
+
+  <nav aria-label="Breadcrumb" style="font-size:13px;color:#64748b;margin:2px 0 10px"><a href="index.html" style="color:#2563eb;text-decoration:none">Home</a> &rsaquo; <span>Inflation Calculator</span></nav>
+  <h1>Inflation Calculator</h1>
+  <p class="sub">See what money will be worth in the future at a given inflation rate.</p>
+  <p style="font-size:12px;color:#64748b;margin:-10px 0 16px">Last updated: June 2026 · Reviewed by Yuki Aoki · SaveTill</p>
+
+  <div class="adslot"></div>
+
+  <div class="card">
+    <div class="grid">
+      <div>
+        <label for="amount">Amount today</label>
+        <div class="field"><span class="pre">$</span><input id="amount" type="number" min="0" step="any" value="10000"></div>
+      </div>
+      <div>
+        <label for="rate">Inflation rate (annual %)</label>
+        <div class="field"><input class="no-pre" id="rate" type="number" min="0" step="any" value="3"></div>
+      </div>
+      <div>
+        <label for="years">Years</label>
+        <div class="field"><input class="no-pre" id="years" type="number" min="0" step="any" value="20"></div>
+      </div>
+    </div>
+
+    <div class="result">
+      <div class="big" id="costBig">—</div>
+      <div class="label">Future cost of what's $<span id="amtLabel">10,000</span> today</div>
+      <div class="stats">
+        <div class="stat"><div class="v" id="power">—</div><div class="k">Future buying power of today's amount</div></div>
+        <div class="stat"><div class="v" id="loss">—</div><div class="k">Buying power lost</div></div>
+      </div>
+    </div>
+    <div class="disclaimer">Estimate using a constant inflation rate. Real inflation varies year to year.</div>
+  </div>
+
+  <div class="adslot"></div>
+
+  <div class="content">
+    <h2>How inflation affects your money</h2>
+    <p>Inflation is the gradual rise in prices over time. As prices go up, each unit of money buys a little less. This calculator shows two sides of the same coin: how much something priced at a set amount today will <strong>cost</strong> in the future, and how much <strong>buying power</strong> a fixed amount of cash will have lost by then.</p>
+
+    <h2>The formula</h2>
+    <p style="background:#f8fafc;border:1px solid #e2e8f0;border-radius:10px;padding:14px 16px;text-align:center;font-size:16px">Future cost = Amount × (1 + rate)<sup>years</sup>　·　Buying power = Amount ÷ (1 + rate)<sup>years</sup></p>
+    <p>It's the same compounding math as savings growth — but working against you instead of for you.</p>
+
+    <h2>Worked example</h2>
+    <p><strong>$10,000</strong> at <strong>3%</strong> inflation over <strong>20 years</strong>:</p>
+    <ul>
+      <li>Something costing $10,000 today will cost about <strong>$18,061</strong> then.</li>
+      <li>$10,000 in cash will buy only about <strong>$5,537</strong> worth in today's terms.</li>
+      <li>Buying power lost: <strong>≈ $4,463</strong> — nearly half — without spending a cent.</li>
+    </ul>
+
+    <h2>The Rule of 70</h2>
+    <p>A quick shortcut: divide <strong>70 by the inflation rate</strong> to estimate the years for prices to double (and buying power to halve). At 3%, that's 70 ÷ 3 ≈ <strong>23 years</strong>. At 2%, about 35 years; at 5%, just 14.</p>
+
+    <h2>Why it matters for saving</h2>
+    <p>Money sitting in cash slowly loses value to inflation. To at least keep pace, your savings generally need a return close to or above the inflation rate — which is why many people invest rather than hold only cash. For example, $50,000 left as cash at 2% inflation for 30 years keeps only about <strong>$27,600</strong> of today's buying power.</p>
+
+    <h2>Common mistakes to avoid</h2>
+    <p>Assuming today's prices will hold for decades. Comparing a future salary or nest egg to today's prices without adjusting for inflation. Treating a fixed inflation rate as exact — real rates swing year to year. Holding large cash balances long-term and mistaking "no loss" for "no risk."</p>
+
+    <h2>Frequently asked questions</h2>
+    <div class="faq">
+      <details><summary>What inflation rate should I use?</summary><p>Long-term averages are often around 2-3% per year in many developed economies, but it varies by country and period.</p></details>
+      <details><summary>How is future cost calculated?</summary><p>Amount × (1 + rate)^years. Buying power is amount ÷ (1 + rate)^years.</p></details>
+      <details><summary>What's the difference between future cost and buying power?</summary><p>Future cost is what a thing will cost later; buying power is what your cash will be worth later. Two sides of the same coin.</p></details>
+      <details><summary>What is the Rule of 70?</summary><p>70 ÷ inflation rate ≈ the years for prices to double. At 3%, about 23 years.</p></details>
+      <details><summary>How do I protect savings from inflation?</summary><p>Aim for a return at or above inflation. Idle cash loses value, which is why many people invest.</p></details>
+      <details><summary>Does this assume a constant rate?</summary><p>Yes. Real inflation varies year to year, so treat the result as an estimate.</p></details>
+      <details><summary>Is my data saved?</summary><p>No. Everything runs in your browser; nothing is uploaded.</p></details>
+    </div>
+
+    <div class="more">
+      🔗 More saving &amp; investing tools: <a href="index.html">Savings Goal →</a> &nbsp;·&nbsp; <a href="compound-interest.html">Compound Interest →</a> &nbsp;·&nbsp; <a href="simple-interest-calculator.html">Simple Interest →</a> &nbsp;·&nbsp; <a href="index.html">All tools →</a>
+    </div>
+  </div>
+
+  <footer>
+    <p><a href="index.html">Home</a> · <a href="about.html">About</a> · <a href="privacy.html">Privacy Policy</a> · <a href="contact.html">Contact</a></p>
+    <p>© <span id="yr"></span> SaveTill. Free money calculators.</p>
+  </footer>
+</div>
+
+<script>
+  document.getElementById('yr').textContent=new Date().getFullYear();
+  ['amount','rate','years'].forEach(function(id){document.getElementById(id).addEventListener('input',calc);});
+  function fmt(n){return (window.ST_CUR||'$')+Math.round(n).toLocaleString('en-US');}
+  function calc(){
+    var amt=parseFloat(document.getElementById('amount').value)||0;
+    var r=(parseFloat(document.getElementById('rate').value)||0)/100;
+    var y=parseFloat(document.getElementById('years').value)||0;
+    var factor=Math.pow(1+r,y);
+    var futureCost=amt*factor;
+    var power=amt/factor;
+    document.getElementById('amtLabel').textContent=Math.round(amt).toLocaleString('en-US');
+    document.getElementById('costBig').textContent=fmt(futureCost);
+    document.getElementById('power').textContent=fmt(power);
+    document.getElementById('loss').textContent=fmt(amt-power);
+  }
+  calc();
+</script>
+</body>
+</html>

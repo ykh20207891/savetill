@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Mortgage Calculator – Payment with Tax &amp; Insurance | SaveTill</title>
+<meta name="description" content="Free mortgage calculator. Estimate your monthly home payment including principal, interest, property tax, and home insurance. See total interest over the loan.">
+<meta name="robots" content="index, follow">
+<meta name="google-site-verification" content="BuUxXVAO_NKIyF4n6360b5zCXGABFgr4TGQgTNRMU44" />
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-5609323917031315" crossorigin="anonymous"></script>
+<link rel="canonical" href="https://savetill.net/mortgage-calculator">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://savetill.net/"},{"@type":"ListItem","position":2,"name":"Mortgage Calculator"}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"Mortgage Calculator","url":"https://savetill.net/mortgage-calculator","applicationCategory":"FinanceApplication","operatingSystem":"Any","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"author":{"@type":"Person","name":"Yuki Aoki","url":"https://savetill.net/about"},"reviewedBy":{"@type":"Person","name":"Yuki Aoki"},"dateModified":"2026-06-30","publisher":{"@type":"Organization","name":"SaveTill"}}</script>
+<meta property="og:title" content="Mortgage Calculator – Monthly Payment with Taxes & Insurance">
+<meta property="og:description" content="Estimate your full monthly home payment in seconds.">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://savetill.net/og-image.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://savetill.net/og-image.png">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[
+ {"@type":"Question","name":"Does this include property tax and insurance?","acceptedAnswer":{"@type":"Answer","text":"Yes. Enter your annual property tax rate and yearly insurance, and both are divided by 12 and included in the monthly payment figure."}},
+ {"@type":"Question","name":"What about PMI or HOA fees?","acceptedAnswer":{"@type":"Answer","text":"They aren't separated here. For a rough estimate, fold their monthly cost into the insurance field."}},
+ {"@type":"Question","name":"How much should my down payment be?","acceptedAnswer":{"@type":"Answer","text":"A 20% down payment avoids private mortgage insurance in many markets and lowers your loan, but smaller down payments are common. Use the calculator to compare payments at different down payment levels."}},
+ {"@type":"Question","name":"Why is so much of my early payment interest?","acceptedAnswer":{"@type":"Answer","text":"Interest is charged on the outstanding balance, which is largest at the start. The amortization schedule shows the balance and interest portion shrinking over time."}},
+ {"@type":"Question","name":"Should I pick a 15- or 30-year mortgage?","acceptedAnswer":{"@type":"Answer","text":"A 15-year term saves a large amount of interest but raises the monthly payment. A 30-year term is easier on monthly cash flow."}},
+ {"@type":"Question","name":"Can I pay my mortgage off early?","acceptedAnswer":{"@type":"Answer","text":"Usually yes. Extra payments go straight to principal and can save years of interest. Check your loan for any prepayment penalty."}},
+ {"@type":"Question","name":"Is the interest rate the same as APR?","acceptedAnswer":{"@type":"Answer","text":"No. APR includes some lender fees, so it is typically a little higher than the quoted interest rate. Compare lenders on APR."}},
+ {"@type":"Question","name":"Is my data saved?","acceptedAnswer":{"@type":"Answer","text":"No. Everything runs in your browser and nothing is uploaded."}}
+]}
+</script>
+<style>
+  :root{--ink:#0f172a;--muted:#64748b;--brand:#2563eb;--brand-2:#0ea5e9;--ring:#e2e8f0;--soft:#f1f5f9;--card:#fff}
+  *{box-sizing:border-box}
+  body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;color:var(--ink);background:linear-gradient(180deg,#eef2ff,#f8fafc 240px);line-height:1.55}
+  .wrap{max-width:820px;margin:0 auto;padding:24px 16px 64px}
+  header.site{display:flex;align-items:center;gap:10px;padding:8px 0 18px}
+  header.site .logo{width:34px;height:34px;border-radius:9px;background:linear-gradient(135deg,var(--brand),var(--brand-2));display:grid;place-items:center;color:#fff;font-weight:800}
+  header.site a{color:inherit;text-decoration:none;font-weight:800;font-size:18px}
+  h1{font-size:28px;line-height:1.2;margin:6px 0 6px}
+  .sub{color:var(--muted);margin:0 0 18px}
+  .card{background:var(--card);border:1px solid var(--ring);border-radius:16px;padding:20px;box-shadow:0 6px 24px rgba(2,6,23,.06)}
+  .grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+  @media(max-width:560px){.grid{grid-template-columns:1fr}}
+  label{display:block;font-size:13px;font-weight:600;color:#334155;margin:0 0 6px}
+  .field{position:relative}
+  .field .pre{position:absolute;left:12px;top:50%;transform:translateY(-50%);color:var(--muted);font-weight:600}
+  input[type=number]{width:100%;padding:12px 12px 12px 28px;border:1px solid var(--ring);border-radius:10px;font-size:16px;outline:none;background:#fff}
+  input.no-pre{padding-left:12px}
+  input:focus{border-color:var(--brand);box-shadow:0 0 0 3px rgba(37,99,235,.15)}
+  .hint{font-size:12px;color:var(--muted);margin-top:4px}
+  .result{margin-top:18px;background:linear-gradient(135deg,#eff6ff,#ecfeff);border:1px solid #dbeafe;border-radius:14px;padding:20px;text-align:center}
+  .result .big{font-size:34px;font-weight:800;color:var(--brand)}
+  .result .label{color:var(--muted);font-size:14px;margin-top:2px}
+  .stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:16px}
+  @media(max-width:560px){.stats{grid-template-columns:1fr}}
+  .stat{background:var(--soft);border-radius:12px;padding:12px;text-align:center}
+  .stat .v{font-weight:800;font-size:16px}
+  .stat .k{font-size:12px;color:var(--muted)}
+  .adslot{margin:26px 0;min-height:90px;border:1px dashed var(--ring);border-radius:12px;display:grid;place-items:center;color:#64748b;font-size:13px;background:#fff}
+  .content h2{font-size:20px;margin:28px 0 8px}
+  .content p{color:#334155}
+  .faq details{border:1px solid var(--ring);border-radius:10px;padding:10px 14px;margin:8px 0;background:#fff}
+  .faq summary{font-weight:600;cursor:pointer}
+  .more{margin-top:24px;background:#fff;border:1px solid var(--ring);border-radius:12px;padding:14px 16px}
+  .more a{color:var(--brand);text-decoration:none;font-weight:600}
+  footer{margin-top:36px;color:var(--muted);font-size:13px;text-align:center}
+  footer a{color:var(--brand);text-decoration:none}
+  .disclaimer{font-size:12px;color:#64748b;margin-top:8px}
+</style>
+<script>window.ST_CUR=localStorage.getItem('stCur')||'$';</script>
+<style>.adslot{display:none}</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="site"><span class="logo">$</span><a href="index.html">SaveTill</a></header>
+  <script src="nav.js" defer></script>
+
+  <nav aria-label="Breadcrumb" style="font-size:13px;color:#64748b;margin:2px 0 10px"><a href="index.html" style="color:#2563eb;text-decoration:none">Home</a> &rsaquo; <span>Mortgage Calculator</span></nav>
+  <h1>Mortgage Calculator</h1>
+  <p class="sub">Estimate your full monthly home payment — principal, interest, tax, and insurance.</p>
+  <p style="font-size:12px;color:#64748b;margin:-10px 0 16px">Last updated: June 2026 · Reviewed by Yuki Aoki · SaveTill</p>
+
+  <div class="adslot"></div>
+
+  <div class="card">
+    <div class="grid">
+      <div>
+        <label for="price">Home price</label>
+        <div class="field"><span class="pre">$</span><input id="price" type="number" min="0" step="any" value="350000"></div>
+      </div>
+      <div>
+        <label for="down">Down payment</label>
+        <div class="field"><span class="pre">$</span><input id="down" type="number" min="0" step="any" value="70000"></div>
+      </div>
+      <div>
+        <label for="rate">Interest rate (annual %)</label>
+        <div class="field"><input class="no-pre" id="rate" type="number" min="0" step="any" value="6.5"></div>
+      </div>
+      <div>
+        <label for="years">Loan term (years)</label>
+        <div class="field"><input class="no-pre" id="years" type="number" min="1" step="1" value="30"></div>
+      </div>
+      <div>
+        <label for="tax">Property tax (annual %)</label>
+        <div class="field"><input class="no-pre" id="tax" type="number" min="0" step="any" value="1.1"></div>
+        <div class="hint">% of home price per year</div>
+      </div>
+      <div>
+        <label for="ins">Home insurance (annual $)</label>
+        <div class="field"><span class="pre">$</span><input id="ins" type="number" min="0" step="any" value="1500"></div>
+      </div>
+    </div>
+
+    <div class="result">
+      <div class="big" id="payBig">—</div>
+      <div class="label">Estimated monthly payment</div>
+      <div class="stats">
+        <div class="stat"><div class="v" id="pi">—</div><div class="k">Principal &amp; interest</div></div>
+        <div class="stat"><div class="v" id="escrow">—</div><div class="k">Tax + insurance / mo</div></div>
+        <div class="stat"><div class="v" id="interest">—</div><div class="k">Total interest</div></div>
+      </div>
+    </div>
+    <div class="disclaimer">Estimate only, for general information. Not financial advice. Excludes PMI, HOA, and closing costs unless added to insurance.</div>
+  </div>
+
+  <details style="margin-top:16px;background:#fff;border:1px solid #e2e8f0;border-radius:12px;padding:10px 16px"><summary style="cursor:pointer;font-weight:700;color:#0f172a">View amortization schedule (by year)</summary><div style="overflow-x:auto;margin-top:10px"><table id="amortTable" style="width:100%;border-collapse:collapse;font-size:13px"></table></div></details>
+
+  <div class="adslot"></div>
+
+  <div class="content">
+    <h2>How the mortgage calculator works</h2>
+    <p>Your <strong>loan amount</strong> is the home price minus your down payment. The calculator splits your monthly payment into two parts: <strong>principal &amp; interest (P&amp;I)</strong>, found with the standard mortgage amortization formula, and <strong>escrow</strong> — your estimated property tax and home insurance spread across 12 months. It also totals the interest you'll pay over the life of the loan.</p>
+
+    <h2>The formula behind the monthly payment</h2>
+    <p>Principal and interest use the amortization formula lenders rely on worldwide:</p>
+    <p style="background:#f8fafc;border:1px solid #e2e8f0;border-radius:10px;padding:14px 16px;text-align:center;font-size:16px">M = P × [ r(1+r)<sup>n</sup> ] ÷ [ (1+r)<sup>n</sup> − 1 ]</p>
+    <p>Here <strong>P</strong> is the loan amount, <strong>r</strong> is the monthly interest rate (annual rate ÷ 12), and <strong>n</strong> is the number of monthly payments (years × 12). Property tax (a yearly % of the home price) and annual insurance are then divided by 12 and added on top.</p>
+
+    <h2>Worked example</h2>
+    <p>Buy a <strong>$350,000</strong> home with <strong>$70,000</strong> down (20%) at <strong>6.5%</strong> over <strong>30 years</strong>, with 1.1% property tax and $1,500/year insurance:</p>
+    <ul>
+      <li>Loan amount: $350,000 − $70,000 = <strong>$280,000</strong></li>
+      <li>Principal &amp; interest: <strong>≈ $1,770 / month</strong></li>
+      <li>Tax + insurance (escrow): <strong>≈ $446 / month</strong></li>
+      <li>Total monthly payment: <strong>≈ $2,216</strong></li>
+      <li>Total interest over 30 years: <strong>≈ $357,000</strong></li>
+    </ul>
+
+    <h2>What's included: PITI (taxes and insurance)</h2>
+    <p>A full monthly mortgage payment is often called <strong>PITI</strong> — <strong>P</strong>rincipal, <strong>I</strong>nterest, <strong>T</strong>axes and <strong>I</strong>nsurance. Many quick calculators only show principal and interest, then buyers are surprised when the lender's escrow adds property tax and home insurance on top. This calculator includes <strong>taxes and insurance</strong> by default so the monthly figure reflects what you'll actually pay. In the worked example below, P&amp;I is about $1,770 but the full PITI payment is roughly <strong>$2,216</strong> once tax and insurance are added.</p>
+
+    <h2>15-year vs 30-year: the real trade-off</h2>
+    <p>On a <strong>$300,000</strong> loan at 6%, a 30-year term costs about <strong>$1,799/month</strong> and roughly <strong>$347,500</strong> in total interest. The same loan over 15 years costs more each month (<strong>$2,532</strong>) but only about <strong>$155,700</strong> in interest — a saving of nearly <strong>$192,000</strong>. Term length is the single biggest lever on lifetime cost.</p>
+
+    <h2>Key terms</h2>
+    <p><strong>Principal</strong> — the amount you borrow. <strong>Escrow</strong> — money collected with your payment to cover tax and insurance. <strong>PMI</strong> — private mortgage insurance, often required when the down payment is under 20%. <strong>Amortization</strong> — the schedule that gradually shifts each payment from mostly interest to mostly principal. <strong>APR</strong> — the rate including certain lender fees, usually a little higher than the quoted rate.</p>
+
+    <h2>Common mistakes to avoid</h2>
+    <p>Budgeting for principal and interest only, then being surprised by tax and insurance. Forgetting PMI, HOA dues, and closing costs. Chasing the lowest monthly payment with a long term while ignoring the much larger total interest. Comparing lenders on the quoted rate instead of the APR.</p>
+
+    <h2>Frequently asked questions</h2>
+    <div class="faq">
+      <details><summary>Does this include property tax and insurance?</summary><p>Yes. Enter your annual property tax rate and yearly insurance, and both are divided by 12 and included in the monthly figure.</p></details>
+      <details><summary>What about PMI or HOA fees?</summary><p>They aren't separated here. For a rough estimate, fold their monthly cost into the insurance field.</p></details>
+      <details><summary>How much should my down payment be?</summary><p>A 20% down payment avoids PMI in many markets and lowers your loan, but smaller down payments are common. Use the calculator to compare payments at different down payment levels.</p></details>
+      <details><summary>Why is so much of my early payment interest?</summary><p>Interest is charged on the outstanding balance, which is largest at the start. Open the amortization schedule above to watch the balance — and the interest portion — shrink over time.</p></details>
+      <details><summary>Should I pick a 15- or 30-year mortgage?</summary><p>A 15-year term saves a large amount of interest but raises the monthly payment. A 30-year term is easier on monthly cash flow. The example above shows the difference.</p></details>
+      <details><summary>Can I pay my mortgage off early?</summary><p>Usually yes. Extra payments go straight to principal and can save years of interest. Check your loan for any prepayment penalty.</p></details>
+      <details><summary>Is the interest rate the same as APR?</summary><p>No. APR includes some lender fees, so it's typically a bit higher than the quoted rate. Compare lenders on APR.</p></details>
+      <details><summary>Is my data saved?</summary><p>No. Everything runs in your browser; nothing is uploaded.</p></details>
+    </div>
+
+    <div class="more">
+      🔗 More loans &amp; debt tools: <a href="loan-calculator.html">Loan →</a> &nbsp;·&nbsp; <a href="auto-loan-calculator.html">Auto Loan →</a> &nbsp;·&nbsp; <a href="credit-card-payoff.html">Credit Card Payoff →</a> &nbsp;·&nbsp; <a href="index.html">All tools →</a>
+    </div>
+  </div>
+
+  <footer>
+    <p><a href="index.html">Home</a> · <a href="about.html">About</a> · <a href="privacy.html">Privacy Policy</a> · <a href="contact.html">Contact</a></p>
+    <p>© <span id="yr"></span> SaveTill. Free money calculators.</p>
+  </footer>
+</div>
+
+<script>
+  document.getElementById('yr').textContent=new Date().getFullYear();
+  ['price','down','rate','years','tax','ins'].forEach(function(id){document.getElementById(id).addEventListener('input',calc);});
+  function fmt(n){return (window.ST_CUR||'$')+Math.round(n).toLocaleString('en-US');}
+  function amort(L,i,pay,n){
+    var t=document.getElementById('amortTable');if(!t)return;
+    var bal=L,yi=0,yp=0,rows='';
+    for(var m=1;m<=n;m++){
+      var intr=bal*i,prin=pay-intr;if(prin>bal)prin=bal;
+      bal-=prin;yi+=intr;yp+=prin;
+      if(m%12===0||m===n){
+        var c='padding:6px 8px;border-bottom:1px solid #eef2f7';
+        rows+='<tr><td style="'+c+'">'+Math.ceil(m/12)+'</td><td style="'+c+';text-align:right">'+fmt(yp)+'</td><td style="'+c+';text-align:right">'+fmt(yi)+'</td><td style="'+c+';text-align:right">'+fmt(Math.max(0,bal))+'</td></tr>';
+        yi=0;yp=0;
+      }
+      if(bal<=0)break;
+    }
+    var h='padding:6px 8px;text-align:right;color:#64748b;font-size:12px';
+    t.innerHTML='<thead><tr><th style="padding:6px 8px;text-align:left;color:#64748b;font-size:12px">Year</th><th style="'+h+'">Principal</th><th style="'+h+'">Interest</th><th style="'+h+'">Balance</th></tr></thead><tbody>'+rows+'</tbody>';
+  }
+  function calc(){
+    var price=parseFloat(document.getElementById('price').value)||0;
+    var down=parseFloat(document.getElementById('down').value)||0;
+    var annual=(parseFloat(document.getElementById('rate').value)||0)/100;
+    var years=parseFloat(document.getElementById('years').value)||0;
+    var taxPct=(parseFloat(document.getElementById('tax').value)||0)/100;
+    var insYr=parseFloat(document.getElementById('ins').value)||0;
+    var L=Math.max(0,price-down);
+    var n=Math.round(years*12);
+    var i=annual/12;
+    var pi;
+    if(n<=0){pi=0;}
+    else if(i===0){pi=L/n;}
+    else{pi=L*i*Math.pow(1+i,n)/(Math.pow(1+i,n)-1);}
+    var escrow=(price*taxPct)/12+insYr/12;
+    var total=pi+escrow;
+    var totalInterest=pi*n-L;
+    document.getElementById('payBig').textContent=fmt(total);
+    document.getElementById('pi').textContent=fmt(pi);
+    document.getElementById('escrow').textContent=fmt(escrow);
+    document.getElementById('interest').textContent=fmt(Math.max(0,totalInterest));
+    amort(L,i,pi,n);
+  }
+  calc();
+</script>
+</body>
+</html>

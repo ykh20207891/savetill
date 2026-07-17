@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Credit Card Payoff Calculator – Time &amp; Interest | SaveTill</title>
+<meta name="description" content="Free credit card payoff calculator. See how long it takes to clear your balance and how much interest you'll pay based on your monthly payment.">
+<meta name="robots" content="index, follow">
+<meta name="google-site-verification" content="BuUxXVAO_NKIyF4n6360b5zCXGABFgr4TGQgTNRMU44" />
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-5609323917031315" crossorigin="anonymous"></script>
+<link rel="canonical" href="https://savetill.net/credit-card-payoff">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://savetill.net/"},{"@type":"ListItem","position":2,"name":"Credit Card Payoff Calculator"}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"Credit Card Payoff Calculator","url":"https://savetill.net/credit-card-payoff","applicationCategory":"FinanceApplication","operatingSystem":"Any","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"author":{"@type":"Person","name":"Yuki Aoki","url":"https://savetill.net/about"},"reviewedBy":{"@type":"Person","name":"Yuki Aoki"},"dateModified":"2026-06-30","publisher":{"@type":"Organization","name":"SaveTill"}}</script>
+<meta property="og:title" content="Credit Card Payoff Calculator – Time & Interest">
+<meta property="og:description" content="See how long to pay off your credit card and the total interest.">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://savetill.net/og-image.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://savetill.net/og-image.png">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[
+ {"@type":"Question","name":"How long will it take to pay off my credit card?","acceptedAnswer":{"@type":"Answer","text":"It depends on your balance, the card's APR, and how much you pay each month. Paying more than the minimum dramatically shortens the time and cuts interest."}},
+ {"@type":"Question","name":"Why does my balance barely go down?","acceptedAnswer":{"@type":"Answer","text":"With a high APR, most of a small payment goes to interest. Increasing your monthly payment sends more toward the principal."}},
+ {"@type":"Question","name":"What if my payment is too low?","acceptedAnswer":{"@type":"Answer","text":"If your monthly payment does not even cover one month of interest (balance times APR divided by 12), the balance never goes down. The calculator warns you to increase it."}},
+ {"@type":"Question","name":"How is credit card interest charged?","acceptedAnswer":{"@type":"Answer","text":"Interest accrues on your balance based on the APR, usually compounding monthly (or daily). Your payment covers that interest first, and only the remainder reduces the principal."}},
+ {"@type":"Question","name":"What is the minimum payment trap?","acceptedAnswer":{"@type":"Answer","text":"Minimum payments are set low so most of each payment goes to interest, keeping you in debt for years. Paying a fixed higher amount clears the balance far faster."}},
+ {"@type":"Question","name":"Does paying a bit more really help?","acceptedAnswer":{"@type":"Answer","text":"Yes, a lot. On a 5,000 balance at 22% APR, paying 200 a month clears it in about 2 years 10 months; paying 300 clears it in about 1 year 9 months and saves hundreds in interest."}},
+ {"@type":"Question","name":"Does this include new purchases?","acceptedAnswer":{"@type":"Answer","text":"No. It assumes you stop adding new charges while paying the balance off."}},
+ {"@type":"Question","name":"Is my data saved?","acceptedAnswer":{"@type":"Answer","text":"No. Everything runs in your browser and nothing is uploaded."}}
+]}
+</script>
+<style>
+  :root{--ink:#0f172a;--muted:#64748b;--brand:#2563eb;--brand-2:#0ea5e9;--good:#16a34a;--bad:#dc2626;--ring:#e2e8f0;--soft:#f1f5f9;--card:#fff}
+  *{box-sizing:border-box}
+  body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;color:var(--ink);background:linear-gradient(180deg,#eef2ff,#f8fafc 240px);line-height:1.55}
+  .wrap{max-width:820px;margin:0 auto;padding:24px 16px 64px}
+  header.site{display:flex;align-items:center;gap:10px;padding:8px 0 18px}
+  header.site .logo{width:34px;height:34px;border-radius:9px;background:linear-gradient(135deg,var(--brand),var(--brand-2));display:grid;place-items:center;color:#fff;font-weight:800}
+  header.site a{color:inherit;text-decoration:none;font-weight:800;font-size:18px}
+  h1{font-size:28px;line-height:1.2;margin:6px 0 6px}
+  .sub{color:var(--muted);margin:0 0 18px}
+  .card{background:var(--card);border:1px solid var(--ring);border-radius:16px;padding:20px;box-shadow:0 6px 24px rgba(2,6,23,.06)}
+  .grid{display:grid;grid-template-columns:1fr 1fr 1fr;gap:14px}
+  @media(max-width:560px){.grid{grid-template-columns:1fr}}
+  label{display:block;font-size:13px;font-weight:600;color:#334155;margin:0 0 6px}
+  .field{position:relative}
+  .field .pre{position:absolute;left:12px;top:50%;transform:translateY(-50%);color:var(--muted);font-weight:600}
+  input[type=number]{width:100%;padding:12px 12px 12px 28px;border:1px solid var(--ring);border-radius:10px;font-size:16px;outline:none;background:#fff}
+  input.no-pre{padding-left:12px}
+  input:focus{border-color:var(--brand);box-shadow:0 0 0 3px rgba(37,99,235,.15)}
+  .hint{font-size:12px;color:var(--muted);margin-top:4px}
+  .result{margin-top:18px;background:linear-gradient(135deg,#eff6ff,#ecfeff);border:1px solid #dbeafe;border-radius:14px;padding:20px;text-align:center}
+  .result .big{font-size:34px;font-weight:800;color:var(--brand)}
+  .result .label{color:var(--muted);font-size:14px;margin-top:2px}
+  .stats{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin-top:16px}
+  @media(max-width:560px){.stats{grid-template-columns:1fr}}
+  .stat{background:var(--soft);border-radius:12px;padding:12px;text-align:center}
+  .stat .v{font-weight:800;font-size:18px}
+  .stat .k{font-size:12px;color:var(--muted)}
+  .warn{color:var(--bad);font-weight:700}
+  .adslot{margin:26px 0;min-height:90px;border:1px dashed var(--ring);border-radius:12px;display:grid;place-items:center;color:#64748b;font-size:13px;background:#fff}
+  .content h2{font-size:20px;margin:28px 0 8px}
+  .content p{color:#334155}
+  .faq details{border:1px solid var(--ring);border-radius:10px;padding:10px 14px;margin:8px 0;background:#fff}
+  .faq summary{font-weight:600;cursor:pointer}
+  .more{margin-top:24px;background:#fff;border:1px solid var(--ring);border-radius:12px;padding:14px 16px}
+  .more a{color:var(--brand);text-decoration:none;font-weight:600}
+  footer{margin-top:36px;color:var(--muted);font-size:13px;text-align:center}
+  footer a{color:var(--brand);text-decoration:none}
+  .disclaimer{font-size:12px;color:#64748b;margin-top:8px}
+</style>
+<script>window.ST_CUR=localStorage.getItem('stCur')||'$';</script>
+<style>.adslot{display:none}</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="site"><span class="logo">$</span><a href="index.html">SaveTill</a></header>
+  <script src="nav.js" defer></script>
+
+  <nav aria-label="Breadcrumb" style="font-size:13px;color:#64748b;margin:2px 0 10px"><a href="index.html" style="color:#2563eb;text-decoration:none">Home</a> &rsaquo; <span>Credit Card Payoff Calculator</span></nav>
+  <h1>Credit Card Payoff Calculator</h1>
+  <p class="sub">See how long it takes to clear your balance — and how much interest it costs.</p>
+  <p style="font-size:12px;color:#64748b;margin:-10px 0 16px">Last updated: June 2026 · Reviewed by Yuki Aoki · SaveTill</p>
+
+  <div class="adslot"></div>
+
+  <div class="card">
+    <div class="grid">
+      <div>
+        <label for="balance">Current balance</label>
+        <div class="field"><span class="pre">$</span><input id="balance" type="number" min="0" step="any" value="5000"></div>
+      </div>
+      <div>
+        <label for="apr">APR (annual %)</label>
+        <div class="field"><input class="no-pre" id="apr" type="number" min="0" step="any" value="22"></div>
+      </div>
+      <div>
+        <label for="payment">Monthly payment</label>
+        <div class="field"><span class="pre">$</span><input id="payment" type="number" min="0" step="any" value="200"></div>
+      </div>
+    </div>
+
+    <div class="result">
+      <div class="big" id="timeBig">—</div>
+      <div class="label">Time to pay off</div>
+      <div class="stats">
+        <div class="stat"><div class="v" id="interest">—</div><div class="k">Total interest paid</div></div>
+        <div class="stat"><div class="v" id="total">—</div><div class="k">Total you pay</div></div>
+      </div>
+    </div>
+    <div class="disclaimer">Estimates only, for general information. Not financial advice. Assumes a fixed payment and no new spending on the card.</div>
+  </div>
+
+  <div class="adslot"></div>
+
+  <div class="content">
+    <h2>How credit card payoff works</h2>
+    <p>Each month, interest is charged on your balance based on the card's APR. Your payment first covers that interest, and whatever is left reduces the <strong>principal</strong>. The higher your payment, the more goes to principal — so you pay off faster and pay far less interest overall. This calculator steps through your balance month by month until it reaches zero.</p>
+
+    <h2>The math behind it</h2>
+    <p>Your monthly interest rate is the APR divided by 12. Each month the calculator adds <em>balance × monthly rate</em> in interest, then subtracts your payment. For the balance to ever shrink, your payment must be larger than that first month's interest:</p>
+    <p style="background:#f8fafc;border:1px solid #e2e8f0;border-radius:10px;padding:14px 16px;text-align:center;font-size:16px">Monthly payment &gt; Balance × (APR ÷ 12)</p>
+    <p>On a $5,000 balance at 22% APR, one month of interest is about $92 — so any payment at or below that never clears the card.</p>
+
+    <h2>Worked example</h2>
+    <p>Balance <strong>$5,000</strong>, APR <strong>22%</strong>, paying <strong>$200/month</strong> with no new spending:</p>
+    <ul>
+      <li>Time to pay off: <strong>about 2 years 10 months</strong></li>
+      <li>Total interest paid: <strong>≈ $1,750</strong></li>
+      <li>Total you pay: <strong>≈ $6,750</strong></li>
+    </ul>
+
+    <h2>The minimum-payment trap</h2>
+    <p>Small payments are mostly interest, so they keep you in debt for years. Same $5,000 at 22%:</p>
+    <ul>
+      <li>Paying <strong>$150/month</strong> → about <strong>4 years 4 months</strong> and <strong>≈ $2,798</strong> interest</li>
+      <li>Paying <strong>$200/month</strong> → about <strong>2 years 10 months</strong> and <strong>≈ $1,750</strong> interest</li>
+      <li>Paying <strong>$300/month</strong> → about <strong>1 year 9 months</strong> and only <strong>≈ $1,022</strong> interest</li>
+    </ul>
+    <p>Raising the payment by $100 here saves over $1,700 in interest and more than two years.</p>
+
+    <h2>Key terms</h2>
+    <p><strong>APR</strong> — the yearly interest rate on your card. <strong>Principal</strong> — the actual amount you owe, before interest. <strong>Minimum payment</strong> — the smallest amount the issuer requires, usually a tiny percentage of the balance. <strong>Revolving balance</strong> — debt you carry from month to month, which is what gets charged interest.</p>
+
+    <h2>Common mistakes to avoid</h2>
+    <p>Paying only the minimum and assuming the balance is shrinking meaningfully. Continuing to spend on the card while "paying it down." Ignoring the APR when choosing which card to clear first (tackle the highest-APR balance first). Missing payments, which can trigger penalty APRs and late fees.</p>
+
+    <h2>Frequently asked questions</h2>
+    <div class="faq">
+      <details><summary>What if my payment is too low?</summary><p>If your monthly payment doesn't even cover one month of interest, the balance never goes down. The calculator warns you to increase it.</p></details>
+      <details><summary>How is credit card interest charged?</summary><p>Interest accrues on your balance from the APR and usually compounds monthly (or daily). Your payment covers that interest first; only the rest reduces principal.</p></details>
+      <details><summary>What is the minimum-payment trap?</summary><p>Minimums are set low so most of the payment is interest, keeping you in debt for years. A fixed higher payment clears the balance far faster — see the example above.</p></details>
+      <details><summary>Which card should I pay off first?</summary><p>Generally the one with the highest APR (the "avalanche" method) to minimise interest. Some prefer clearing the smallest balance first (the "snowball") for motivation.</p></details>
+      <details><summary>Does paying a bit more really help?</summary><p>Yes, dramatically. Raising the payment from $200 to $300 on the example above saves over $700 in interest and a full year.</p></details>
+      <details><summary>Does this include new purchases?</summary><p>No. It assumes you stop adding new charges while paying it off.</p></details>
+      <details><summary>Should I consider a balance transfer?</summary><p>A 0% balance-transfer card can pause interest for a promo period, but watch for transfer fees and the rate after the promo ends.</p></details>
+      <details><summary>Is my data saved?</summary><p>No. Everything runs in your browser; nothing is uploaded.</p></details>
+    </div>
+
+    <div class="more">
+      🔗 More loans &amp; debt tools: <a href="loan-calculator.html">Loan →</a> &nbsp;·&nbsp; <a href="mortgage-calculator.html">Mortgage →</a> &nbsp;·&nbsp; <a href="auto-loan-calculator.html">Auto Loan →</a> &nbsp;·&nbsp; <a href="index.html">All tools →</a>
+    </div>
+  </div>
+
+  <footer>
+    <p><a href="index.html">Home</a> · <a href="about.html">About</a> · <a href="privacy.html">Privacy Policy</a> · <a href="contact.html">Contact</a></p>
+    <p>© <span id="yr"></span> SaveTill. Free money calculators.</p>
+  </footer>
+</div>
+
+<script>
+  document.getElementById('yr').textContent=new Date().getFullYear();
+  ['balance','apr','payment'].forEach(function(id){document.getElementById(id).addEventListener('input',calc);});
+  function fmt(n){return (window.ST_CUR||'$')+Math.round(n).toLocaleString('en-US');}
+  function calc(){
+    var bal=parseFloat(document.getElementById('balance').value)||0;
+    var apr=(parseFloat(document.getElementById('apr').value)||0)/100;
+    var pay=parseFloat(document.getElementById('payment').value)||0;
+    var i=apr/12;
+    var timeBig=document.getElementById('timeBig');
+    if(bal<=0){timeBig.textContent='Nothing owed';document.getElementById('interest').textContent=fmt(0);document.getElementById('total').textContent=fmt(0);return;}
+    var firstInterest=bal*i;
+    if(pay<=firstInterest){
+      timeBig.innerHTML='<span class="warn">Payment too low</span>';
+      document.getElementById('interest').textContent='—';
+      document.getElementById('total').textContent='—';
+      return;
+    }
+    var balance=bal,months=0,paid=0,MAX=1200;
+    while(balance>0&&months<MAX){
+      balance+=balance*i;
+      if(balance<=pay){paid+=balance;balance=0;}
+      else{balance-=pay;paid+=pay;}
+      months++;
+    }
+    var interest=paid-bal;
+    var years=Math.floor(months/12),rem=months%12;
+    var txt=(years>0?years+(years===1?' year':' years'):'');
+    if(rem>0)txt+=(txt?' ':'')+rem+(rem===1?' month':' months');
+    if(!txt)txt='Less than a month';
+    timeBig.textContent=txt;
+    document.getElementById('interest').textContent=fmt(Math.max(0,interest));
+    document.getElementById('total').textContent=fmt(paid);
+  }
+  calc();
+</script>
+</body>
+</html>

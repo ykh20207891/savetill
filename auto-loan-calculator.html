@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Auto Loan Calculator – Car Payment &amp; Interest | SaveTill</title>
+<meta name="description" content="Free auto loan calculator. Estimate your monthly car payment from the vehicle price, down payment, trade-in, interest rate, and loan term.">
+<meta name="robots" content="index, follow">
+<meta name="google-site-verification" content="BuUxXVAO_NKIyF4n6360b5zCXGABFgr4TGQgTNRMU44" />
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-5609323917031315" crossorigin="anonymous"></script>
+<link rel="canonical" href="https://savetill.net/auto-loan-calculator">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://savetill.net/"},{"@type":"ListItem","position":2,"name":"Auto Loan Calculator"}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"Auto Loan Calculator","url":"https://savetill.net/auto-loan-calculator","applicationCategory":"FinanceApplication","operatingSystem":"Any","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"author":{"@type":"Person","name":"Yuki Aoki","url":"https://savetill.net/about"},"reviewedBy":{"@type":"Person","name":"Yuki Aoki"},"dateModified":"2026-06-30","publisher":{"@type":"Organization","name":"SaveTill"}}</script>
+<meta property="og:title" content="Auto Loan Calculator – Car Payment & Interest">
+<meta property="og:description" content="Estimate your monthly car payment and total interest.">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://savetill.net/og-image.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://savetill.net/og-image.png">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[
+ {"@type":"Question","name":"How is my car payment calculated?","acceptedAnswer":{"@type":"Answer","text":"The loan amount is the vehicle price minus your down payment and any trade-in value. The calculator uses the standard amortization formula with your interest rate and term to find the monthly payment."}},
+ {"@type":"Question","name":"Does a bigger down payment help?","acceptedAnswer":{"@type":"Answer","text":"Yes. A larger down payment or trade-in reduces the loan amount, which lowers both your monthly payment and the total interest you pay."}},
+ {"@type":"Question","name":"What loan term should I choose?","acceptedAnswer":{"@type":"Answer","text":"Shorter terms (36-48 months) cost less interest; longer terms (72-84 months) lower the monthly payment but cost more overall and risk negative equity."}},
+ {"@type":"Question","name":"Are taxes and fees included?","acceptedAnswer":{"@type":"Answer","text":"No. Add sales tax, registration, and dealer fees to the vehicle price if you plan to finance them."}},
+ {"@type":"Question","name":"What is negative equity (being underwater)?","acceptedAnswer":{"@type":"Answer","text":"It means you owe more than the car is worth. Long terms and small down payments make it more likely because cars depreciate faster than the loan is paid down."}},
+ {"@type":"Question","name":"Does my credit score affect the rate?","acceptedAnswer":{"@type":"Answer","text":"Strongly. A higher credit score usually earns a much lower interest rate, which can save thousands over the loan."}},
+ {"@type":"Question","name":"Should I take dealer financing or a bank loan?","acceptedAnswer":{"@type":"Answer","text":"Compare both on APR. Getting pre-approved by a bank or credit union gives you a benchmark before talking to the dealer."}},
+ {"@type":"Question","name":"Is my data saved?","acceptedAnswer":{"@type":"Answer","text":"No. Everything runs in your browser and nothing is uploaded."}}
+]}
+</script>
+<style>
+  :root{--ink:#0f172a;--muted:#64748b;--brand:#2563eb;--brand-2:#0ea5e9;--ring:#e2e8f0;--soft:#f1f5f9;--card:#fff}
+  *{box-sizing:border-box}
+  body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;color:var(--ink);background:linear-gradient(180deg,#eef2ff,#f8fafc 240px);line-height:1.55}
+  .wrap{max-width:820px;margin:0 auto;padding:24px 16px 64px}
+  header.site{display:flex;align-items:center;gap:10px;padding:8px 0 18px}
+  header.site .logo{width:34px;height:34px;border-radius:9px;background:linear-gradient(135deg,var(--brand),var(--brand-2));display:grid;place-items:center;color:#fff;font-weight:800}
+  header.site a{color:inherit;text-decoration:none;font-weight:800;font-size:18px}
+  h1{font-size:28px;line-height:1.2;margin:6px 0 6px}
+  .sub{color:var(--muted);margin:0 0 18px}
+  .card{background:var(--card);border:1px solid var(--ring);border-radius:16px;padding:20px;box-shadow:0 6px 24px rgba(2,6,23,.06)}
+  .grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+  @media(max-width:560px){.grid{grid-template-columns:1fr}}
+  label{display:block;font-size:13px;font-weight:600;color:#334155;margin:0 0 6px}
+  .field{position:relative}
+  .field .pre{position:absolute;left:12px;top:50%;transform:translateY(-50%);color:var(--muted);font-weight:600}
+  input[type=number]{width:100%;padding:12px 12px 12px 28px;border:1px solid var(--ring);border-radius:10px;font-size:16px;outline:none;background:#fff}
+  input.no-pre{padding-left:12px}
+  input:focus{border-color:var(--brand);box-shadow:0 0 0 3px rgba(37,99,235,.15)}
+  .result{margin-top:18px;background:linear-gradient(135deg,#eff6ff,#ecfeff);border:1px solid #dbeafe;border-radius:14px;padding:20px;text-align:center}
+  .result .big{font-size:34px;font-weight:800;color:var(--brand)}
+  .result .label{color:var(--muted);font-size:14px;margin-top:2px}
+  .stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:16px}
+  @media(max-width:560px){.stats{grid-template-columns:1fr}}
+  .stat{background:var(--soft);border-radius:12px;padding:12px;text-align:center}
+  .stat .v{font-weight:800;font-size:16px}
+  .stat .k{font-size:12px;color:var(--muted)}
+  .adslot{margin:26px 0;min-height:90px;border:1px dashed var(--ring);border-radius:12px;display:grid;place-items:center;color:#64748b;font-size:13px;background:#fff}
+  .content h2{font-size:20px;margin:28px 0 8px}
+  .content p{color:#334155}
+  .faq details{border:1px solid var(--ring);border-radius:10px;padding:10px 14px;margin:8px 0;background:#fff}
+  .faq summary{font-weight:600;cursor:pointer}
+  .more{margin-top:24px;background:#fff;border:1px solid var(--ring);border-radius:12px;padding:14px 16px}
+  .more a{color:var(--brand);text-decoration:none;font-weight:600}
+  footer{margin-top:36px;color:var(--muted);font-size:13px;text-align:center}
+  footer a{color:var(--brand);text-decoration:none}
+  .disclaimer{font-size:12px;color:#64748b;margin-top:8px}
+</style>
+<script>window.ST_CUR=localStorage.getItem('stCur')||'$';</script>
+<style>.adslot{display:none}</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="site"><span class="logo">$</span><a href="index.html">SaveTill</a></header>
+  <script src="nav.js" defer></script>
+
+  <nav aria-label="Breadcrumb" style="font-size:13px;color:#64748b;margin:2px 0 10px"><a href="index.html" style="color:#2563eb;text-decoration:none">Home</a> &rsaquo; <span>Auto Loan Calculator</span></nav>
+  <h1>Auto Loan Calculator</h1>
+  <p class="sub">Estimate your monthly car payment and the total interest you'll pay.</p>
+  <p style="font-size:12px;color:#64748b;margin:-10px 0 16px">Last updated: June 2026 · Reviewed by Yuki Aoki · SaveTill</p>
+
+  <div class="adslot"></div>
+
+  <div class="card">
+    <div class="grid">
+      <div>
+        <label for="price">Vehicle price</label>
+        <div class="field"><span class="pre">$</span><input id="price" type="number" min="0" step="any" value="30000"></div>
+      </div>
+      <div>
+        <label for="down">Down payment</label>
+        <div class="field"><span class="pre">$</span><input id="down" type="number" min="0" step="any" value="5000"></div>
+      </div>
+      <div>
+        <label for="trade">Trade-in value</label>
+        <div class="field"><span class="pre">$</span><input id="trade" type="number" min="0" step="any" value="0"></div>
+      </div>
+      <div>
+        <label for="rate">Interest rate (annual %)</label>
+        <div class="field"><input class="no-pre" id="rate" type="number" min="0" step="any" value="7.5"></div>
+      </div>
+      <div>
+        <label for="months">Loan term (months)</label>
+        <div class="field"><input class="no-pre" id="months" type="number" min="1" step="1" value="60"></div>
+      </div>
+    </div>
+
+    <div class="result">
+      <div class="big" id="payBig">—</div>
+      <div class="label">Estimated monthly payment</div>
+      <div class="stats">
+        <div class="stat"><div class="v" id="loan">—</div><div class="k">Loan amount</div></div>
+        <div class="stat"><div class="v" id="interest">—</div><div class="k">Total interest</div></div>
+        <div class="stat"><div class="v" id="total">—</div><div class="k">Total cost</div></div>
+      </div>
+    </div>
+    <div class="disclaimer">Estimate only, for general information. Not financial advice. Excludes taxes, fees, and dealer add-ons.</div>
+  </div>
+
+  <details style="margin-top:16px;background:#fff;border:1px solid #e2e8f0;border-radius:12px;padding:10px 16px"><summary style="cursor:pointer;font-weight:700;color:#0f172a">View amortization schedule (by year)</summary><div style="overflow-x:auto;margin-top:10px"><table id="amortTable" style="width:100%;border-collapse:collapse;font-size:13px"></table></div></details>
+
+  <div class="adslot"></div>
+
+  <div class="content">
+    <h2>How the auto loan calculator works</h2>
+    <p>Your <strong>loan amount</strong> is the vehicle price minus your down payment and any trade-in value. The calculator applies the standard amortization formula with your interest rate and term to find a fixed monthly payment, then shows the total interest and overall cost of the car loan.</p>
+
+    <h2>The formula it uses</h2>
+    <p style="background:#f8fafc;border:1px solid #e2e8f0;border-radius:10px;padding:14px 16px;text-align:center;font-size:16px">M = L × [ r(1+r)<sup>n</sup> ] ÷ [ (1+r)<sup>n</sup> − 1 ]</p>
+    <p><strong>L</strong> is the loan amount (price − down payment − trade-in), <strong>r</strong> is the monthly interest rate (annual rate ÷ 12), and <strong>n</strong> is the number of monthly payments. Car terms are usually quoted in months (60, 72, 84), so enter the term directly in months.</p>
+
+    <h2>Worked example</h2>
+    <p>A <strong>$30,000</strong> car with <strong>$5,000</strong> down, no trade-in, at <strong>7.5%</strong> over <strong>60 months</strong>:</p>
+    <ul>
+      <li>Loan amount: $30,000 − $5,000 = <strong>$25,000</strong></li>
+      <li>Monthly payment: <strong>≈ $501</strong></li>
+      <li>Total interest: <strong>≈ $5,057</strong></li>
+      <li>Total cost of the loan: <strong>≈ $30,057</strong></li>
+    </ul>
+
+    <h2>Why a longer term can backfire</h2>
+    <p>Stretch the same $25,000 loan to <strong>72 months</strong> and the payment drops to about <strong>$432</strong> — tempting — but total interest climbs to roughly <strong>$6,122</strong>, about <strong>$1,065 more</strong>. Longer terms also raise the risk of <strong>negative equity</strong>: owing more than the car is worth while it depreciates.</p>
+
+    <h2>Key terms</h2>
+    <p><strong>Trade-in value</strong> — what the dealer credits for your old car, reducing the loan. <strong>Down payment</strong> — cash paid upfront. <strong>Negative equity / underwater</strong> — owing more than the car's value. <strong>APR</strong> — the rate including fees, the fairest way to compare offers. <strong>Depreciation</strong> — the loss in a car's value over time.</p>
+
+    <h2>Common mistakes to avoid</h2>
+    <p>Focusing only on the monthly payment instead of the total cost. Rolling negative equity from an old loan into the new one. Accepting dealer financing without comparing a bank or credit union rate. Forgetting that tax, registration, and add-ons aren't in this estimate unless you add them to the price.</p>
+
+    <h2>Frequently asked questions</h2>
+    <div class="faq">
+      <details><summary>What loan term should I choose?</summary><p>Shorter terms (36-48 months) cost less interest; longer terms (72-84 months) lower the monthly payment but cost more overall and risk negative equity.</p></details>
+      <details><summary>Are taxes and fees included?</summary><p>No. Add sales tax, registration, and dealer fees to the vehicle price if you plan to finance them.</p></details>
+      <details><summary>Does a bigger down payment help?</summary><p>Yes. A larger down payment or trade-in shrinks the loan, lowering both the payment and total interest.</p></details>
+      <details><summary>What is negative equity?</summary><p>Owing more than the car is worth. Long terms and small down payments make it more likely because cars depreciate quickly.</p></details>
+      <details><summary>Does my credit score affect the rate?</summary><p>Strongly. A higher score usually earns a much lower rate, saving thousands over the loan.</p></details>
+      <details><summary>Dealer financing or a bank loan?</summary><p>Compare both on APR. Getting pre-approved by a bank or credit union gives you a benchmark before the dealership.</p></details>
+      <details><summary>Can I pay it off early?</summary><p>Usually yes, and it saves interest. Check whether your contract has a prepayment penalty.</p></details>
+      <details><summary>Is my data saved?</summary><p>No. Everything runs in your browser; nothing is uploaded.</p></details>
+    </div>
+
+    <div class="more">
+      🔗 More loans &amp; debt tools: <a href="loan-calculator.html">Loan →</a> &nbsp;·&nbsp; <a href="mortgage-calculator.html">Mortgage →</a> &nbsp;·&nbsp; <a href="credit-card-payoff.html">Credit Card Payoff →</a> &nbsp;·&nbsp; <a href="index.html">All tools →</a>
+    </div>
+  </div>
+
+  <footer>
+    <p><a href="index.html">Home</a> · <a href="about.html">About</a> · <a href="privacy.html">Privacy Policy</a> · <a href="contact.html">Contact</a></p>
+    <p>© <span id="yr"></span> SaveTill. Free money calculators.</p>
+  </footer>
+</div>
+
+<script>
+  document.getElementById('yr').textContent=new Date().getFullYear();
+  ['price','down','trade','rate','months'].forEach(function(id){document.getElementById(id).addEventListener('input',calc);});
+  function fmt(n){return (window.ST_CUR||'$')+Math.round(n).toLocaleString('en-US');}
+  function amort(L,i,pay,n){
+    var t=document.getElementById('amortTable');if(!t)return;
+    var bal=L,yi=0,yp=0,rows='';
+    for(var m=1;m<=n;m++){
+      var intr=bal*i,prin=pay-intr;if(prin>bal)prin=bal;
+      bal-=prin;yi+=intr;yp+=prin;
+      if(m%12===0||m===n){
+        var c='padding:6px 8px;border-bottom:1px solid #eef2f7';
+        rows+='<tr><td style="'+c+'">'+Math.ceil(m/12)+'</td><td style="'+c+';text-align:right">'+fmt(yp)+'</td><td style="'+c+';text-align:right">'+fmt(yi)+'</td><td style="'+c+';text-align:right">'+fmt(Math.max(0,bal))+'</td></tr>';
+        yi=0;yp=0;
+      }
+      if(bal<=0)break;
+    }
+    var h='padding:6px 8px;text-align:right;color:#64748b;font-size:12px';
+    t.innerHTML='<thead><tr><th style="padding:6px 8px;text-align:left;color:#64748b;font-size:12px">Year</th><th style="'+h+'">Principal</th><th style="'+h+'">Interest</th><th style="'+h+'">Balance</th></tr></thead><tbody>'+rows+'</tbody>';
+  }
+  function calc(){
+    var price=parseFloat(document.getElementById('price').value)||0;
+    var down=parseFloat(document.getElementById('down').value)||0;
+    var trade=parseFloat(document.getElementById('trade').value)||0;
+    var annual=(parseFloat(document.getElementById('rate').value)||0)/100;
+    var n=Math.round(parseFloat(document.getElementById('months').value)||0);
+    var L=Math.max(0,price-down-trade);
+    var i=annual/12;
+    var pay;
+    if(n<=0){pay=0;}
+    else if(i===0){pay=L/n;}
+    else{pay=L*i*Math.pow(1+i,n)/(Math.pow(1+i,n)-1);}
+    var total=pay*n;
+    var interest=total-L;
+    document.getElementById('payBig').textContent=fmt(pay);
+    document.getElementById('loan').textContent=fmt(L);
+    document.getElementById('interest').textContent=fmt(Math.max(0,interest));
+    document.getElementById('total').textContent=fmt(total);
+    amort(L,i,pay,n);
+  }
+  calc();
+</script>
+</body>
+</html>

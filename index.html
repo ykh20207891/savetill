@@ -1,0 +1,322 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Savings Goal Calculator – How Long to Reach Your Goal | SaveTill</title>
+<meta name="description" content="Free savings goal calculator. Find out how long it will take to reach your savings goal based on your current balance, monthly deposit, and interest rate.">
+<meta name="robots" content="index, follow">
+<meta name="google-site-verification" content="BuUxXVAO_NKIyF4n6360b5zCXGABFgr4TGQgTNRMU44" />
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebSite","name":"SaveTill","url":"https://savetill.net/","description":"Free online money calculators for saving, loans, budgeting, tax and everyday math."}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Organization","name":"SaveTill","url":"https://savetill.net/","logo":"https://savetill.net/favicon.svg","founder":{"@type":"Person","name":"Yuki Aoki"},"sameAs":["https://github.com/ykh20207891/savetill"]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"Savings Goal Calculator","url":"https://savetill.net/","applicationCategory":"FinanceApplication","operatingSystem":"Any","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"author":{"@type":"Person","name":"Yuki Aoki","url":"https://savetill.net/about"},"reviewedBy":{"@type":"Person","name":"Yuki Aoki"},"dateModified":"2026-06-30","publisher":{"@type":"Organization","name":"SaveTill"}}</script>
+<link rel="canonical" href="https://savetill.net/">
+<!-- Open Graph -->
+<meta property="og:title" content="Savings Goal Calculator – How Long to Reach Your Goal">
+<meta property="og:description" content="Find out how long it takes to reach any savings goal. Free, fast, no sign-up.">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://savetill.net/og-image.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://savetill.net/og-image.png">
+
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-5609323917031315" crossorigin="anonymous"></script>
+
+<!-- Structured data: FAQ (helps SEO) -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {"@type":"Question","name":"How does the savings goal calculator work?","acceptedAnswer":{"@type":"Answer","text":"Enter your current savings, your goal amount, how much you save each month, and an optional interest rate. The calculator shows how many months and years it will take to reach your goal."}},
+    {"@type":"Question","name":"Does it account for interest?","acceptedAnswer":{"@type":"Answer","text":"Yes. If you add an annual interest rate, the calculator compounds it monthly so you can see how interest speeds up reaching your goal."}}
+  ]
+}
+</script>
+
+<style>
+  :root{
+    --bg:#0f172a; --card:#ffffff; --ink:#0f172a; --muted:#64748b;
+    --brand:#2563eb; --brand-2:#0ea5e9; --good:#16a34a; --ring:#e2e8f0;
+    --soft:#f1f5f9;
+  }
+  *{box-sizing:border-box}
+  body{
+    margin:0; font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+    color:var(--ink); background:linear-gradient(180deg,#eef2ff, #f8fafc 240px); line-height:1.55;
+  }
+  .wrap{max-width:820px; margin:0 auto; padding:24px 16px 64px}
+  header.site{display:flex; align-items:center; gap:10px; padding:8px 0 18px}
+  header.site .logo{width:34px;height:34px;border-radius:9px;background:linear-gradient(135deg,var(--brand),var(--brand-2));display:grid;place-items:center;color:#fff;font-weight:800}
+  header.site b{font-size:18px}
+  h1{font-size:28px; line-height:1.2; margin:6px 0 6px}
+  .sub{color:var(--muted); margin:0 0 18px}
+  .card{background:var(--card); border:1px solid var(--ring); border-radius:16px; padding:20px; box-shadow:0 6px 24px rgba(2,6,23,.06)}
+  .grid{display:grid; grid-template-columns:1fr 1fr; gap:14px}
+  @media(max-width:560px){.grid{grid-template-columns:1fr}}
+  label{display:block; font-size:13px; font-weight:600; color:#334155; margin:0 0 6px}
+  .field{position:relative}
+  .field .pre{position:absolute; left:12px; top:50%; transform:translateY(-50%); color:var(--muted); font-weight:600}
+  input[type=number]{
+    width:100%; padding:12px 12px 12px 28px; border:1px solid var(--ring); border-radius:10px;
+    font-size:16px; outline:none; transition:border .15s, box-shadow .15s; background:#fff;
+  }
+  input.no-pre{padding-left:12px}
+  input:focus{border-color:var(--brand); box-shadow:0 0 0 3px rgba(37,99,235,.15)}
+  .hint{font-size:12px; color:var(--muted); margin-top:4px}
+  .result{margin-top:18px; background:linear-gradient(135deg,#eff6ff,#ecfeff); border:1px solid #dbeafe; border-radius:14px; padding:20px; text-align:center}
+  .result .big{font-size:34px; font-weight:800; color:var(--brand)}
+  .result .label{color:var(--muted); font-size:14px; margin-top:2px}
+  .stats{display:grid; grid-template-columns:repeat(3,1fr); gap:10px; margin-top:16px}
+  @media(max-width:560px){.stats{grid-template-columns:1fr}}
+  .stat{background:var(--soft); border-radius:12px; padding:12px; text-align:center}
+  .stat .v{font-weight:800; font-size:18px}
+  .stat .k{font-size:12px; color:var(--muted)}
+  .bar{height:14px; background:var(--soft); border-radius:999px; overflow:hidden; margin-top:16px}
+  .bar > i{display:block; height:100%; width:0; background:linear-gradient(90deg,var(--good),#22c55e); transition:width .5s}
+  .adslot{margin:26px 0; min-height:90px; border:1px dashed var(--ring); border-radius:12px; display:grid; place-items:center; color:#64748b; font-size:13px; background:#fff}
+  .content h2{font-size:20px; margin:28px 0 8px}
+  .content p{color:#334155}
+  .faq{margin-top:10px}
+  .faq details{border:1px solid var(--ring); border-radius:10px; padding:10px 14px; margin:8px 0; background:#fff}
+  .faq summary{font-weight:600; cursor:pointer}
+  footer{margin-top:36px; color:var(--muted); font-size:13px; text-align:center}
+  footer a{color:var(--brand); text-decoration:none}
+  .disclaimer{font-size:12px; color:#64748b; margin-top:8px}
+</style>
+<script>window.ST_CUR=localStorage.getItem('stCur')||'$';</script>
+<style>.adslot{display:none}</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header class="site">
+    <span class="logo">$</span><b>SaveTill</b>
+  </header>
+  <script src="nav.js" defer></script>
+
+  <h1>Savings Goal Calculator</h1>
+  <p class="sub">See exactly how long it will take to reach your savings goal — with or without interest.</p>
+  <p style="font-size:12px;color:#64748b;margin:-10px 0 16px">Last updated: June 2026 · Reviewed by Yuki Aoki · SaveTill</p>
+
+  <!-- Top ad slot -->
+  <div class="adslot"></div>
+
+  <div class="card">
+    <div class="grid">
+      <div>
+        <label for="current">Current savings</label>
+        <div class="field"><span class="pre">$</span><input id="current" type="number" min="0" step="any" value="2000"></div>
+      </div>
+      <div>
+        <label for="goal">Savings goal</label>
+        <div class="field"><span class="pre">$</span><input id="goal" type="number" min="0" step="any" value="10000"></div>
+      </div>
+      <div>
+        <label for="monthly">Monthly deposit</label>
+        <div class="field"><span class="pre">$</span><input id="monthly" type="number" min="0" step="any" value="400"></div>
+      </div>
+      <div>
+        <label for="rate">Annual interest rate (optional)</label>
+        <div class="field"><input class="no-pre" id="rate" type="number" min="0" step="any" value="4"></div>
+        <div class="hint">Enter % — e.g. 4 for a 4% high-yield account. Leave 0 if none.</div>
+      </div>
+    </div>
+
+    <div class="result">
+      <div class="big" id="timeBig">—</div>
+      <div class="label" id="timeLabel">Time to reach your goal</div>
+      <div class="bar"><i id="bar"></i></div>
+      <div class="stats">
+        <div class="stat"><div class="v" id="months">—</div><div class="k">Total months</div></div>
+        <div class="stat"><div class="v" id="deposited">—</div><div class="k">You deposit</div></div>
+        <div class="stat"><div class="v" id="interest">—</div><div class="k">Interest earned</div></div>
+      </div>
+    </div>
+    <div class="disclaimer">Estimates only, for general information. Not financial advice. Actual results depend on your rate and deposits.</div>
+  </div>
+
+  <div style="margin-top:16px;background:#fff;border:1px solid var(--ring);border-radius:14px;padding:16px"><div style="font-size:13px;font-weight:700;color:#334155;margin-bottom:10px">Progress to your goal</div><svg id="chart" viewBox="0 0 600 220" style="width:100%;height:auto;display:block"></svg><div id="chartlbl" style="display:flex;justify-content:space-between;font-size:11px;color:#64748b;margin-top:6px"></div></div>
+
+  <!-- In-content ad slot -->
+  <div class="adslot"></div>
+
+  <div class="content">
+    <h2>How to use this savings goal calculator</h2>
+    <p>Enter how much you have saved now, the amount you are aiming for, and how much you set aside each month. If your money sits in a high-yield savings account, add the annual interest rate and the calculator will compound it monthly. You will instantly see how many months and years it takes to hit your target, how much of that comes from your own deposits, and how much comes from interest.</p>
+
+    <h2>Tips to reach your goal faster</h2>
+    <p>Two levers move the date: saving more each month, and earning a higher interest rate. Even a small bump to your monthly deposit usually beats chasing a slightly higher rate. Automating the transfer on payday is the single most reliable way to stay consistent.</p>
+
+    <h2>Frequently asked questions</h2>
+    <div class="faq">
+      <details><summary>Does it account for interest?</summary><p>Yes. Add an annual rate and it compounds monthly, so you can see how interest shortens the time to your goal.</p></details>
+      <details><summary>Is my data saved or sent anywhere?</summary><p>No. Everything runs in your browser. Nothing you type is uploaded or stored.</p></details>
+      <details><summary>What if I can never reach the goal?</summary><p>If your monthly deposit and interest aren't enough to grow toward the goal, the calculator will tell you to increase your monthly amount.</p></details>
+    </div>
+
+    <h2>Explore all 25 free SaveTill calculators</h2>
+    <p>SaveTill is a growing collection of fast, private money calculators — no sign-ups and nothing uploaded. Browse them by category:</p>
+
+    <div style="margin-top:14px;display:grid;gap:12px">
+      <div style="background:#fff;border:1px solid var(--ring);border-radius:12px;padding:14px 16px">
+        <div style="font-weight:800;color:#0f172a">📈 Saving &amp; Investing</div>
+        <p style="margin:4px 0 8px;font-size:13px;color:var(--muted)">Grow your money and plan ahead.</p>
+        <a href="index.html" style="color:var(--brand);text-decoration:none;font-weight:600">Savings Goal →</a> &nbsp;·&nbsp;
+        <a href="compound-interest.html" style="color:var(--brand);text-decoration:none;font-weight:600">Compound Interest →</a> &nbsp;·&nbsp;
+        <a href="simple-interest-calculator.html" style="color:var(--brand);text-decoration:none;font-weight:600">Simple Interest →</a> &nbsp;·&nbsp;
+        <a href="roi-calculator.html" style="color:var(--brand);text-decoration:none;font-weight:600">ROI →</a> &nbsp;·&nbsp;
+        <a href="retirement-calculator.html" style="color:var(--brand);text-decoration:none;font-weight:600">Retirement →</a> &nbsp;·&nbsp;
+        <a href="inflation-calculator.html" style="color:var(--brand);text-decoration:none;font-weight:600">Inflation →</a> &nbsp;·&nbsp;
+        <a href="crypto-profit-calculator.html" style="color:var(--brand);text-decoration:none;font-weight:600">Crypto Profit →</a> &nbsp;·&nbsp;
+        <a href="crypto-dca-calculator.html" style="color:var(--brand);text-decoration:none;font-weight:600">Crypto DCA →</a> &nbsp;·&nbsp;
+        <a href="crypto-average-cost-calculator.html" style="color:var(--brand);text-decoration:none;font-weight:600">Crypto Average Cost →</a> &nbsp;·&nbsp;
+        <a href="crypto-staking-calculator.html" style="color:var(--brand);text-decoration:none;font-weight:600">Crypto Staking →</a> &nbsp;·&nbsp;
+        <a href="position-size-calculator.html" style="color:var(--brand);text-decoration:none;font-weight:600">Position Size →</a> &nbsp;·&nbsp;
+        <a href="stop-loss-calculator.html" style="color:var(--brand);text-decoration:none;font-weight:600">Stop-Loss →</a>
+      </div>
+      <div style="background:#fff;border:1px solid var(--ring);border-radius:12px;padding:14px 16px">
+        <div style="font-weight:800;color:#0f172a">🏦 Loans &amp; Debt</div>
+        <p style="margin:4px 0 8px;font-size:13px;color:var(--muted)">Understand what borrowing really costs.</p>
+        <a href="loan-calculator.html" style="color:var(--brand);text-decoration:none;font-weight:600">Loan →</a> &nbsp;·&nbsp;
+        <a href="mortgage-calculator.html" style="color:var(--brand);text-decoration:none;font-weight:600">Mortgage →</a> &nbsp;·&nbsp;
+        <a href="auto-loan-calculator.html" style="color:var(--brand);text-decoration:none;font-weight:600">Auto Loan →</a> &nbsp;·&nbsp;
+        <a href="credit-card-payoff.html" style="color:var(--brand);text-decoration:none;font-weight:600">Credit Card Payoff →</a> &nbsp;·&nbsp;
+        <a href="dti-calculator.html" style="color:var(--brand);text-decoration:none;font-weight:600">Debt-to-Income →</a>
+      </div>
+      <div style="background:#fff;border:1px solid var(--ring);border-radius:12px;padding:14px 16px">
+        <div style="font-weight:800;color:#0f172a">💰 Budget &amp; Income</div>
+        <p style="margin:4px 0 8px;font-size:13px;color:var(--muted)">Plan your pay and track your worth.</p>
+        <a href="budget-calculator.html" style="color:var(--brand);text-decoration:none;font-weight:600">50/30/20 Budget →</a> &nbsp;·&nbsp;
+        <a href="net-worth-calculator.html" style="color:var(--brand);text-decoration:none;font-weight:600">Net Worth →</a> &nbsp;·&nbsp;
+        <a href="salary-calculator.html" style="color:var(--brand);text-decoration:none;font-weight:600">Salary →</a> &nbsp;·&nbsp;
+        <a href="pay-raise-calculator.html" style="color:var(--brand);text-decoration:none;font-weight:600">Pay Raise →</a>
+      </div>
+      <div style="background:#fff;border:1px solid var(--ring);border-radius:12px;padding:14px 16px">
+        <div style="font-weight:800;color:#0f172a">🧾 Business &amp; Tax</div>
+        <p style="margin:4px 0 8px;font-size:13px;color:var(--muted)">Price products and handle tax.</p>
+        <a href="profit-margin-calculator.html" style="color:var(--brand);text-decoration:none;font-weight:600">Profit Margin →</a> &nbsp;·&nbsp;
+        <a href="markup-calculator.html" style="color:var(--brand);text-decoration:none;font-weight:600">Markup →</a> &nbsp;·&nbsp;
+        <a href="sales-tax-calculator.html" style="color:var(--brand);text-decoration:none;font-weight:600">Sales Tax →</a> &nbsp;·&nbsp;
+        <a href="vat-calculator.html" style="color:var(--brand);text-decoration:none;font-weight:600">VAT →</a> &nbsp;·&nbsp;
+        <a href="gst-calculator.html" style="color:var(--brand);text-decoration:none;font-weight:600">GST →</a>
+      </div>
+      <div style="background:#fff;border:1px solid var(--ring);border-radius:12px;padding:14px 16px">
+        <div style="font-weight:800;color:#0f172a">🧮 Everyday</div>
+        <p style="margin:4px 0 8px;font-size:13px;color:var(--muted)">Quick math for daily life.</p>
+        <a href="percentage-calculator.html" style="color:var(--brand);text-decoration:none;font-weight:600">Percentage →</a> &nbsp;·&nbsp;
+        <a href="tip-calculator.html" style="color:var(--brand);text-decoration:none;font-weight:600">Tip →</a> &nbsp;·&nbsp;
+        <a href="discount-calculator.html" style="color:var(--brand);text-decoration:none;font-weight:600">Discount →</a> &nbsp;·&nbsp;
+        <a href="hours-calculator.html" style="color:var(--brand);text-decoration:none;font-weight:600">Hours →</a>
+      </div>
+    </div>
+  </div>
+
+  <footer>
+    <p><a href="about.html">About</a> · <a href="privacy.html">Privacy Policy</a> · <a href="contact.html">Contact</a></p>
+    <p>© <span id="yr"></span> SaveTill. Free savings tools.</p>
+  </footer>
+</div>
+
+<script>
+  document.getElementById('yr').textContent = new Date().getFullYear();
+  var ids = ['current','goal','monthly','rate'];
+  ids.forEach(function(id){ document.getElementById(id).addEventListener('input', calc); });
+
+  function fmt(n){ return (window.ST_CUR||'$') + Math.round(n).toLocaleString('en-US'); }
+
+  function drawChart(arr,color,xlab){
+    var svg=document.getElementById('chart');if(!svg)return;
+    if(!arr||arr.length<2){svg.innerHTML='';return;}
+    var W=640,H=270,padL=60,padR=14,padT=14,padB=30;
+    var max=Math.max.apply(null,arr);if(max<=0)max=1;var n=arr.length;
+    function X(i){return padL+i/(n-1)*(W-padL-padR);}
+    function Y(v){return H-padB-(v/max)*(H-padT-padB);}
+    function ax(v){var c=window.ST_CUR||'$';return v>=1000000?c+(Math.round(v/100000)/10)+'M':(v>=1000?c+Math.round(v/1000)+'k':c+Math.round(v));}
+    var grid='',i;
+    for(var g=0;g<=4;g++){var val=max*g/4,y=Y(val);grid+='<line x1="'+padL+'" y1="'+y.toFixed(1)+'" x2="'+(W-padR)+'" y2="'+y.toFixed(1)+'" stroke="#eef2f7" stroke-width="1"/><text x="'+(padL-8)+'" y="'+(y+4).toFixed(1)+'" text-anchor="end" font-size="18" fill="#64748b" font-family="Arial,sans-serif">'+ax(val)+'</text>';}
+    var xt='';if(xlab){var ticks=Math.min(5,n-1);for(var k=0;k<=ticks;k++){var idx=Math.round(k/ticks*(n-1));xt+='<text x="'+X(idx).toFixed(1)+'" y="'+(H-8)+'" text-anchor="middle" font-size="17" fill="#64748b" font-family="Arial,sans-serif">'+xlab(idx)+'</text>';}}
+    var d='M'+X(0).toFixed(1)+' '+Y(arr[0]).toFixed(1);
+    for(i=1;i<n;i++){d+=' L'+X(i).toFixed(1)+' '+Y(arr[i]).toFixed(1);}
+    var area=d+' L'+X(n-1).toFixed(1)+' '+(H-padB)+' L'+X(0).toFixed(1)+' '+(H-padB)+' Z';
+    var gid='g'+Math.random().toString(36).slice(2,7);
+    svg.setAttribute('viewBox','0 0 '+W+' '+H);
+    svg.innerHTML='<defs><linearGradient id="'+gid+'" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="'+color+'" stop-opacity="0.28"/><stop offset="1" stop-color="'+color+'" stop-opacity="0.03"/></linearGradient></defs>'+grid+xt+'<path d="'+area+'" fill="url(#'+gid+')"/><path d="'+d+'" fill="none" stroke="'+color+'" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/><circle cx="'+X(n-1).toFixed(1)+'" cy="'+Y(arr[n-1]).toFixed(1)+'" r="9" fill="'+color+'" opacity="0.18"/><circle cx="'+X(n-1).toFixed(1)+'" cy="'+Y(arr[n-1]).toFixed(1)+'" r="4.5" fill="'+color+'"/>';
+    var pts=[];for(i=0;i<n;i++)pts.push({x:X(i),y:Y(arr[i]),v:arr[i]});
+    svg._pts=pts;svg._dims={W:W,H:H,padB:padB,color:color};
+    if(!svg._hoverInit){
+      svg._hoverInit=true;svg.style.cursor='crosshair';
+      svg.addEventListener('mousemove',function(e){
+        var r=svg.getBoundingClientRect(),dm=svg._dims,P=svg._pts;if(!P||!r.width)return;
+        var mx=(e.clientX-r.left)/r.width*dm.W,best=0,bd=1e9;
+        for(var j=0;j<P.length;j++){var dd=Math.abs(P[j].x-mx);if(dd<bd){bd=dd;best=j;}}
+        var p=P[best],tip=(window.ST_CUR||'$')+Math.round(p.v).toLocaleString('en-US'),tw=tip.length*7+16,tx=Math.min(Math.max(p.x-tw/2,2),dm.W-tw-2);
+        var hl=svg.querySelector('.hl');if(!hl){hl=document.createElementNS('http://www.w3.org/2000/svg','g');hl.setAttribute('class','hl');svg.appendChild(hl);}
+        hl.innerHTML='<line x1="'+p.x.toFixed(1)+'" y1="12" x2="'+p.x.toFixed(1)+'" y2="'+(dm.H-dm.padB)+'" stroke="'+dm.color+'" stroke-width="1" stroke-dasharray="3 3" opacity="0.5"/><circle cx="'+p.x.toFixed(1)+'" cy="'+p.y.toFixed(1)+'" r="5" fill="#fff" stroke="'+dm.color+'" stroke-width="2.5"/><rect x="'+tx.toFixed(1)+'" y="2" width="'+tw+'" height="22" rx="5" fill="#0f172a"/><text x="'+(tx+tw/2).toFixed(1)+'" y="17" text-anchor="middle" font-size="16" fill="#fff" font-family="Arial,sans-serif">'+tip+'</text>';
+      });
+      svg.addEventListener('mouseleave',function(){var hl=svg.querySelector('.hl');if(hl)hl.innerHTML='';});
+    }
+  }
+  function clearChart(){var s=document.getElementById('chart');if(s)s.innerHTML='';var l=document.getElementById('chartlbl');if(l)l.innerHTML='';}
+
+  function calc(){
+    var current = parseFloat(document.getElementById('current').value) || 0;
+    var goal = parseFloat(document.getElementById('goal').value) || 0;
+    var monthly = parseFloat(document.getElementById('monthly').value) || 0;
+    var rate = (parseFloat(document.getElementById('rate').value) || 0) / 100;
+    var mRate = rate / 12;
+
+    var timeBig = document.getElementById('timeBig');
+    var timeLabel = document.getElementById('timeLabel');
+    var bar = document.getElementById('bar');
+
+    if (goal <= current){
+      timeBig.textContent = "Goal reached! 🎉";
+      timeLabel.textContent = "You already have enough.";
+      bar.style.width = "100%";
+      document.getElementById('months').textContent = "0";
+      document.getElementById('deposited').textContent = fmt(0);
+      document.getElementById('interest').textContent = fmt(0);
+      clearChart();
+      return;
+    }
+
+    var balance = current, deposited = 0, months = 0, MAX = 1200;
+    var series = [current];
+    while (balance < goal && months < MAX){
+      balance += balance * mRate;   // interest first
+      balance += monthly;
+      deposited += monthly;
+      months++;
+      if (months % 12 === 0) series.push(balance);
+    }
+
+    if (balance < goal){
+      timeBig.textContent = "Increase your monthly deposit";
+      timeLabel.textContent = "This goal isn't reachable with the current numbers.";
+      bar.style.width = (Math.min(100, goal>0 ? (current/goal)*100 : 0)) + "%";
+      document.getElementById('months').textContent = "—";
+      document.getElementById('deposited').textContent = "—";
+      document.getElementById('interest').textContent = "—";
+      clearChart();
+      return;
+    }
+
+    if (series[series.length-1] !== balance) series.push(balance);
+    var interest = balance - current - deposited;
+    var years = Math.floor(months/12), rem = months % 12;
+    var txt = (years>0 ? years + (years===1?' year':' years') : '');
+    if (rem>0) txt += (txt?' ':'') + rem + (rem===1?' month':' months');
+    if (!txt) txt = "Less than a month";
+    bar.style.width = "100%";
+    timeBig.textContent = txt;
+    timeLabel.textContent = "to reach " + fmt(goal);
+    document.getElementById('months').textContent = months;
+    document.getElementById('deposited').textContent = fmt(deposited);
+    document.getElementById('interest').textContent = fmt(Math.max(0,interest));
+    drawChart(series,'#2563eb',function(i){return i===0?'0':(i>=24?Math.round(i/12)+'y':i+'m');});
+    var cl=document.getElementById('chartlbl'); if(cl) cl.innerHTML='<span>Now</span><span>'+txt+'</span>';
+  }
+  calc();
+</script>
+</body>
+</html>

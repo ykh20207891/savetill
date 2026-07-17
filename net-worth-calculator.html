@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Net Worth Calculator – Assets Minus Liabilities | SaveTill</title>
+<meta name="description" content="Free net worth calculator. Add up your assets and subtract your debts to see your total net worth. Private and instant.">
+<meta name="robots" content="index, follow">
+<meta name="google-site-verification" content="BuUxXVAO_NKIyF4n6360b5zCXGABFgr4TGQgTNRMU44" />
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-5609323917031315" crossorigin="anonymous"></script>
+<link rel="canonical" href="https://savetill.net/net-worth-calculator">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://savetill.net/"},{"@type":"ListItem","position":2,"name":"Net Worth Calculator"}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"Net Worth Calculator","url":"https://savetill.net/net-worth-calculator","applicationCategory":"FinanceApplication","operatingSystem":"Any","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"author":{"@type":"Person","name":"Yuki Aoki","url":"https://savetill.net/about"},"reviewedBy":{"@type":"Person","name":"Yuki Aoki"},"dateModified":"2026-06-30","publisher":{"@type":"Organization","name":"SaveTill"}}</script>
+<meta property="og:title" content="Net Worth Calculator – Assets Minus Liabilities">
+<meta property="og:description" content="See your total net worth in seconds.">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://savetill.net/og-image.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://savetill.net/og-image.png">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[
+ {"@type":"Question","name":"How do I calculate my net worth?","acceptedAnswer":{"@type":"Answer","text":"Add up everything you own (assets) and subtract everything you owe (liabilities). The result is your net worth."}},
+ {"@type":"Question","name":"What counts as an asset?","acceptedAnswer":{"@type":"Answer","text":"Cash, savings, investments, retirement accounts, property, vehicles, and other valuables you own."}},
+ {"@type":"Question","name":"What counts as a liability?","acceptedAnswer":{"@type":"Answer","text":"Everything you owe: mortgage, car loans, credit card balances, student and personal loans, and any other debts."}},
+ {"@type":"Question","name":"Should I include my home?","acceptedAnswer":{"@type":"Answer","text":"Yes. Include the home's current market value as an asset and the remaining mortgage as a liability."}},
+ {"@type":"Question","name":"Is a negative net worth bad?","acceptedAnswer":{"@type":"Answer","text":"It's common early on, for example with student loans or a new mortgage. What matters is the trend improving over time."}},
+ {"@type":"Question","name":"How often should I calculate net worth?","acceptedAnswer":{"@type":"Answer","text":"Every few months is plenty. Watch the trend rather than reacting to the single number."}},
+ {"@type":"Question","name":"Is my data saved?","acceptedAnswer":{"@type":"Answer","text":"No. Everything runs in your browser and nothing is uploaded."}}
+]}
+</script>
+<style>
+  :root{--ink:#0f172a;--muted:#64748b;--brand:#2563eb;--brand-2:#0ea5e9;--good:#16a34a;--bad:#dc2626;--ring:#e2e8f0;--soft:#f1f5f9;--card:#fff}
+  *{box-sizing:border-box}
+  body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;color:var(--ink);background:linear-gradient(180deg,#eef2ff,#f8fafc 240px);line-height:1.55}
+  .wrap{max-width:820px;margin:0 auto;padding:24px 16px 64px}
+  header.site{display:flex;align-items:center;gap:10px;padding:8px 0 18px}
+  header.site .logo{width:34px;height:34px;border-radius:9px;background:linear-gradient(135deg,var(--brand),var(--brand-2));display:grid;place-items:center;color:#fff;font-weight:800}
+  header.site a{color:inherit;text-decoration:none;font-weight:800;font-size:18px}
+  h1{font-size:28px;line-height:1.2;margin:6px 0 6px}
+  .sub{color:var(--muted);margin:0 0 18px}
+  .cols{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+  @media(max-width:560px){.cols{grid-template-columns:1fr}}
+  .card{background:var(--card);border:1px solid var(--ring);border-radius:16px;padding:18px;box-shadow:0 6px 24px rgba(2,6,23,.06)}
+  .card h3{margin:0 0 12px;font-size:16px}
+  .card h3.a{color:var(--good)}
+  .card h3.l{color:var(--bad)}
+  label{display:block;font-size:12px;font-weight:600;color:#334155;margin:8px 0 4px}
+  .field{position:relative}
+  .field .pre{position:absolute;left:10px;top:50%;transform:translateY(-50%);color:var(--muted);font-weight:600}
+  input[type=number]{width:100%;padding:9px 10px 9px 24px;border:1px solid var(--ring);border-radius:8px;font-size:15px;outline:none;background:#fff}
+  input:focus{border-color:var(--brand);box-shadow:0 0 0 3px rgba(37,99,235,.15)}
+  .subtotal{margin-top:12px;font-weight:700;text-align:right}
+  .result{margin-top:16px;background:linear-gradient(135deg,#eff6ff,#ecfeff);border:1px solid #dbeafe;border-radius:14px;padding:20px;text-align:center}
+  .result .big{font-size:34px;font-weight:800;color:var(--brand)}
+  .result .label{color:var(--muted);font-size:14px;margin-top:2px}
+  .adslot{margin:26px 0;min-height:90px;border:1px dashed var(--ring);border-radius:12px;display:grid;place-items:center;color:#64748b;font-size:13px;background:#fff}
+  .content h2{font-size:20px;margin:28px 0 8px}
+  .content p{color:#334155}
+  .faq details{border:1px solid var(--ring);border-radius:10px;padding:10px 14px;margin:8px 0;background:#fff}
+  .faq summary{font-weight:600;cursor:pointer}
+  .more{margin-top:24px;background:#fff;border:1px solid var(--ring);border-radius:12px;padding:14px 16px}
+  .more a{color:var(--brand);text-decoration:none;font-weight:600}
+  footer{margin-top:36px;color:var(--muted);font-size:13px;text-align:center}
+  footer a{color:var(--brand);text-decoration:none}
+</style>
+<script>window.ST_CUR=localStorage.getItem('stCur')||'$';</script>
+<style>.adslot{display:none}</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="site"><span class="logo">$</span><a href="index.html">SaveTill</a></header>
+  <script src="nav.js" defer></script>
+
+  <nav aria-label="Breadcrumb" style="font-size:13px;color:#64748b;margin:2px 0 10px"><a href="index.html" style="color:#2563eb;text-decoration:none">Home</a> &rsaquo; <span>Net Worth Calculator</span></nav>
+  <h1>Net Worth Calculator</h1>
+  <p class="sub">Add up what you own, subtract what you owe, and see your net worth.</p>
+  <p style="font-size:12px;color:#64748b;margin:-10px 0 16px">Last updated: June 2026 · Reviewed by Yuki Aoki · SaveTill</p>
+
+  <div class="adslot"></div>
+
+  <div class="cols">
+    <div class="card">
+      <h3 class="a">Assets (what you own)</h3>
+      <label>Cash &amp; savings</label><div class="field"><span class="pre">$</span><input class="a" type="number" min="0" step="any" value="15000"></div>
+      <label>Investments</label><div class="field"><span class="pre">$</span><input class="a" type="number" min="0" step="any" value="25000"></div>
+      <label>Retirement accounts</label><div class="field"><span class="pre">$</span><input class="a" type="number" min="0" step="any" value="40000"></div>
+      <label>Property value</label><div class="field"><span class="pre">$</span><input class="a" type="number" min="0" step="any" value="300000"></div>
+      <label>Vehicles &amp; other</label><div class="field"><span class="pre">$</span><input class="a" type="number" min="0" step="any" value="15000"></div>
+      <div class="subtotal" style="color:var(--good)">Total assets: <span id="assetsTotal">—</span></div>
+    </div>
+    <div class="card">
+      <h3 class="l">Liabilities (what you owe)</h3>
+      <label>Mortgage</label><div class="field"><span class="pre">$</span><input class="l" type="number" min="0" step="any" value="220000"></div>
+      <label>Car loans</label><div class="field"><span class="pre">$</span><input class="l" type="number" min="0" step="any" value="12000"></div>
+      <label>Credit card debt</label><div class="field"><span class="pre">$</span><input class="l" type="number" min="0" step="any" value="3000"></div>
+      <label>Student / personal loans</label><div class="field"><span class="pre">$</span><input class="l" type="number" min="0" step="any" value="8000"></div>
+      <label>Other debts</label><div class="field"><span class="pre">$</span><input class="l" type="number" min="0" step="any" value="0"></div>
+      <div class="subtotal" style="color:var(--bad)">Total debts: <span id="liabTotal">—</span></div>
+    </div>
+  </div>
+
+  <div class="result">
+    <div class="big" id="netBig">—</div>
+    <div class="label">Your net worth</div>
+  </div>
+
+  <div class="adslot"></div>
+
+  <div class="content">
+    <h2>What is net worth?</h2>
+    <p>Net worth is a snapshot of your financial health: everything you own (<strong>assets</strong>) minus everything you owe (<strong>liabilities</strong>). A positive net worth means your assets outweigh your debts; a negative one means the opposite. Tracking it over time is one of the best ways to see real financial progress.</p>
+
+    <h2>The formula</h2>
+    <p style="background:#f8fafc;border:1px solid #e2e8f0;border-radius:10px;padding:14px 16px;text-align:center;font-size:16px">Net worth = Total assets − Total liabilities</p>
+
+    <h2>Worked example</h2>
+    <p>Assets of $15,000 cash, $25,000 investments, $40,000 retirement, $300,000 property, and $15,000 vehicles (<strong>$395,000 total</strong>); debts of $220,000 mortgage, $12,000 car, $3,000 cards, and $8,000 student loans (<strong>$243,000 total</strong>):</p>
+    <ul>
+      <li>Net worth = $395,000 − $243,000 = <strong>$152,000</strong></li>
+    </ul>
+    <p>Notice how much the mortgage and home value swing the number — that's why valuing them realistically matters.</p>
+
+    <h2>How to grow your net worth</h2>
+    <p>Two levers move net worth: growing assets (saving, investing, paying down a mortgage's principal) and shrinking liabilities (clearing high-interest debt). Recalculate every few months and watch the <strong>trend</strong>, not the single figure — steady upward movement is the goal.</p>
+
+    <h2>Common mistakes to avoid</h2>
+    <p>Overvaluing assets like a car or home (use realistic market values). Forgetting debts such as student loans or credit cards. Counting the gross value of a financed asset without subtracting its loan. Panicking over a negative number that's actually trending upward.</p>
+
+    <h2>Frequently asked questions</h2>
+    <div class="faq">
+      <details><summary>What counts as an asset?</summary><p>Cash, savings, investments, retirement accounts, property, vehicles, and other valuables you own.</p></details>
+      <details><summary>What counts as a liability?</summary><p>Mortgage, car loans, credit card balances, student and personal loans, and any other debts.</p></details>
+      <details><summary>Should I include my home?</summary><p>Yes — include its current market value as an asset and the remaining mortgage as a liability.</p></details>
+      <details><summary>Is a negative net worth bad?</summary><p>It's common early on (student loans, a new mortgage). What matters is the trend improving over time.</p></details>
+      <details><summary>How often should I check it?</summary><p>Every few months is plenty. Watch the trend rather than the single number.</p></details>
+      <details><summary>Is my data saved?</summary><p>No. Everything runs in your browser; nothing is uploaded.</p></details>
+    </div>
+
+    <div class="more">
+      🔗 More budget tools: <a href="budget-calculator.html">50/30/20 Budget →</a> &nbsp;·&nbsp; <a href="salary-calculator.html">Salary →</a> &nbsp;·&nbsp; <a href="pay-raise-calculator.html">Pay Raise →</a> &nbsp;·&nbsp; <a href="index.html">All tools →</a>
+    </div>
+  </div>
+
+  <footer>
+    <p><a href="index.html">Home</a> · <a href="about.html">About</a> · <a href="privacy.html">Privacy Policy</a> · <a href="contact.html">Contact</a></p>
+    <p>© <span id="yr"></span> SaveTill. Free money calculators.</p>
+  </footer>
+</div>
+
+<script>
+  document.getElementById('yr').textContent=new Date().getFullYear();
+  function fmt(n){var c=window.ST_CUR||'$';return (n<0?'-'+c:c)+Math.abs(Math.round(n)).toLocaleString('en-US');}
+  function sum(sel){var t=0;document.querySelectorAll(sel).forEach(function(el){t+=parseFloat(el.value)||0;});return t;}
+  document.querySelectorAll('input[type=number]').forEach(function(el){el.addEventListener('input',calc);});
+  function calc(){
+    var a=sum('input.a'),l=sum('input.l');
+    document.getElementById('assetsTotal').textContent=fmt(a);
+    document.getElementById('liabTotal').textContent=fmt(l);
+    var net=a-l;
+    var el=document.getElementById('netBig');
+    el.textContent=fmt(net);
+    el.style.color=net>=0?'var(--good)':'var(--bad)';
+  }
+  calc();
+</script>
+</body>
+</html>

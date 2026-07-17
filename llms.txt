@@ -1,0 +1,46 @@
+# SaveTill
+
+> Free, no-sign-up money calculators that run entirely in the browser. Each tool shows the formula, a worked example, and an FAQ so the result is easy to verify. Built and verified by Yuki Aoki (founder & editor). Estimates only — not financial advice.
+
+## Crypto & investing
+- [Crypto Profit Calculator](https://savetill.net/crypto-profit-calculator): Profit, ROI and exit value on any crypto/Bitcoin trade, including fees.
+- [Crypto DCA Calculator](https://savetill.net/crypto-dca-calculator): Future value of dollar-cost averaging into BTC, ETH, SOL or any coin.
+- [Crypto Average Cost Calculator](https://savetill.net/crypto-average-cost-calculator): Average buy price after averaging down across multiple buys.
+- [Crypto Staking Calculator](https://savetill.net/crypto-staking-calculator): Staking rewards and compounded value from any APY.
+- [Position Size Calculator](https://savetill.net/position-size-calculator): Position size from account risk, entry and stop-loss.
+- [Stop-Loss Calculator](https://savetill.net/stop-loss-calculator): Dollar loss, loss % and risk-reward ratio from entry, stop-loss and target.
+- [Compound Interest Calculator](https://savetill.net/compound-interest): Growth of savings or investments with monthly compounding.
+- [Savings Goal Calculator](https://savetill.net/): How long to reach a savings goal given a monthly deposit and rate.
+- [Retirement / 401(k) Calculator](https://savetill.net/retirement-calculator): Projected retirement balance over time.
+- [ROI Calculator](https://savetill.net/roi-calculator): Return on investment as a percentage.
+
+## Loans & debt
+- [Mortgage Calculator](https://savetill.net/mortgage-calculator): Full monthly payment (PITI) with taxes and insurance, plus total interest.
+- [Loan Calculator](https://savetill.net/loan-calculator): Monthly payment and total interest on any loan.
+- [Auto Loan Calculator](https://savetill.net/auto-loan-calculator): Car loan payment and amortization.
+- [Credit Card Payoff Calculator](https://savetill.net/credit-card-payoff): Time and interest to clear a credit card balance.
+- [DTI Calculator](https://savetill.net/dti-calculator): Debt-to-income ratio.
+
+## Income & budget
+- [Pay Raise Calculator](https://savetill.net/pay-raise-calculator): New salary, raise amount and monthly increase by percentage (salary or hourly).
+- [Salary Calculator](https://savetill.net/salary-calculator): Convert hourly, weekly, monthly and annual pay.
+- [50/30/20 Budget Calculator](https://savetill.net/budget-calculator): Split income into needs, wants and savings.
+- [Net Worth Calculator](https://savetill.net/net-worth-calculator): Assets minus liabilities.
+- [Hours Calculator](https://savetill.net/hours-calculator): Work hours and pay from a timesheet.
+
+## Business & tax
+- [Profit Margin Calculator](https://savetill.net/profit-margin-calculator): Margin and markup from cost and price.
+- [Markup Calculator](https://savetill.net/markup-calculator): Selling price from cost and markup.
+- [Sales Tax Calculator](https://savetill.net/sales-tax-calculator): Add or remove US sales tax.
+- [VAT Calculator](https://savetill.net/vat-calculator): Add or remove VAT.
+- [GST Calculator](https://savetill.net/gst-calculator): Add or remove GST.
+
+## Everyday
+- [Percentage Calculator](https://savetill.net/percentage-calculator): Common percentage calculations.
+- [Tip Calculator](https://savetill.net/tip-calculator): Tip and split per person.
+- [Discount Calculator](https://savetill.net/discount-calculator): Sale price after a discount.
+- [Simple Interest Calculator](https://savetill.net/simple-interest-calculator): Interest without compounding.
+- [Inflation Calculator](https://savetill.net/inflation-calculator): Change in buying power over time.
+
+## About
+- [About SaveTill](https://savetill.net/about): Who runs the site, how calculators are built and verified, and the editorial policy.

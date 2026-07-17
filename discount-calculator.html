@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Discount Calculator – Sale Price &amp; Savings | SaveTill</title>
+<meta name="description" content="Free discount calculator. Enter the original price and discount percentage to see the sale price and how much you save. Optional sales tax included.">
+<meta name="robots" content="noindex, follow">
+<meta name="google-site-verification" content="BuUxXVAO_NKIyF4n6360b5zCXGABFgr4TGQgTNRMU44" />
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-5609323917031315" crossorigin="anonymous"></script>
+<link rel="canonical" href="https://savetill.net/discount-calculator">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://savetill.net/"},{"@type":"ListItem","position":2,"name":"Discount Calculator"}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"Discount Calculator","url":"https://savetill.net/discount-calculator","applicationCategory":"FinanceApplication","operatingSystem":"Any","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"author":{"@type":"Person","name":"Yuki Aoki","url":"https://savetill.net/about"},"reviewedBy":{"@type":"Person","name":"Yuki Aoki"},"dateModified":"2026-06-30","publisher":{"@type":"Organization","name":"SaveTill"}}</script>
+<meta property="og:title" content="Discount Calculator – Sale Price & Savings">
+<meta property="og:description" content="See the sale price and how much you save in seconds.">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://savetill.net/og-image.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://savetill.net/og-image.png">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[
+ {"@type":"Question","name":"How do I calculate a discount?","acceptedAnswer":{"@type":"Answer","text":"Multiply the original price by the discount percentage and divide by 100 to get the amount off. Subtract that from the original price to get the sale price."}},
+ {"@type":"Question","name":"What is 25% off $80?","acceptedAnswer":{"@type":"Answer","text":"25% of 80 is 20, so the sale price is 80 - 20 = $60."}},
+ {"@type":"Question","name":"How do I stack two discounts?","acceptedAnswer":{"@type":"Answer","text":"Apply them one at a time. A 20% then 10% discount is not 30% off; the second applies to the already-reduced price, giving 28% off overall."}},
+ {"@type":"Question","name":"How do I add sales tax to a sale price?","acceptedAnswer":{"@type":"Answer","text":"Multiply the discounted price by (1 + tax rate as a decimal). Enter the optional tax field and the calculator does it for you."}},
+ {"@type":"Question","name":"How do I find the percent off from two prices?","acceptedAnswer":{"@type":"Answer","text":"Subtract the sale price from the original, divide by the original, and multiply by 100. From 80 to 60 is (80 - 60) / 80 x 100 = 25% off."}},
+ {"@type":"Question","name":"Is a discount always a good deal?","acceptedAnswer":{"@type":"Answer","text":"Only if you needed the item. A percentage off an overpriced or unwanted product still costs you money."}},
+ {"@type":"Question","name":"Is my data saved?","acceptedAnswer":{"@type":"Answer","text":"No. Everything runs in your browser and nothing is uploaded."}}
+]}
+</script>
+<style>
+  :root{--ink:#0f172a;--muted:#64748b;--brand:#2563eb;--brand-2:#0ea5e9;--good:#16a34a;--ring:#e2e8f0;--soft:#f1f5f9;--card:#fff}
+  *{box-sizing:border-box}
+  body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;color:var(--ink);background:linear-gradient(180deg,#eef2ff,#f8fafc 240px);line-height:1.55}
+  .wrap{max-width:820px;margin:0 auto;padding:24px 16px 64px}
+  header.site{display:flex;align-items:center;gap:10px;padding:8px 0 18px}
+  header.site .logo{width:34px;height:34px;border-radius:9px;background:linear-gradient(135deg,var(--brand),var(--brand-2));display:grid;place-items:center;color:#fff;font-weight:800}
+  header.site a{color:inherit;text-decoration:none;font-weight:800;font-size:18px}
+  h1{font-size:28px;line-height:1.2;margin:6px 0 6px}
+  .sub{color:var(--muted);margin:0 0 18px}
+  .card{background:var(--card);border:1px solid var(--ring);border-radius:16px;padding:20px;box-shadow:0 6px 24px rgba(2,6,23,.06)}
+  .grid{display:grid;grid-template-columns:1fr 1fr 1fr;gap:14px}
+  @media(max-width:560px){.grid{grid-template-columns:1fr}}
+  label{display:block;font-size:13px;font-weight:600;color:#334155;margin:0 0 6px}
+  .field{position:relative}
+  .field .pre{position:absolute;left:12px;top:50%;transform:translateY(-50%);color:var(--muted);font-weight:600}
+  input[type=number]{width:100%;padding:12px 12px 12px 28px;border:1px solid var(--ring);border-radius:10px;font-size:16px;outline:none;background:#fff}
+  input.no-pre{padding-left:12px}
+  input:focus{border-color:var(--brand);box-shadow:0 0 0 3px rgba(37,99,235,.15)}
+  .hint{font-size:12px;color:var(--muted);margin-top:4px}
+  .result{margin-top:18px;background:linear-gradient(135deg,#eff6ff,#ecfeff);border:1px solid #dbeafe;border-radius:14px;padding:20px;text-align:center}
+  .result .big{font-size:34px;font-weight:800;color:var(--brand)}
+  .result .label{color:var(--muted);font-size:14px;margin-top:2px}
+  .stat{margin-top:12px;font-weight:700;color:var(--good)}
+  .adslot{margin:26px 0;min-height:90px;border:1px dashed var(--ring);border-radius:12px;display:grid;place-items:center;color:#64748b;font-size:13px;background:#fff}
+  .content h2{font-size:20px;margin:28px 0 8px}
+  .content p{color:#334155}
+  .faq details{border:1px solid var(--ring);border-radius:10px;padding:10px 14px;margin:8px 0;background:#fff}
+  .faq summary{font-weight:600;cursor:pointer}
+  .more{margin-top:24px;background:#fff;border:1px solid var(--ring);border-radius:12px;padding:14px 16px}
+  .more a{color:var(--brand);text-decoration:none;font-weight:600}
+  footer{margin-top:36px;color:var(--muted);font-size:13px;text-align:center}
+  footer a{color:var(--brand);text-decoration:none}
+</style>
+<script>window.ST_CUR=localStorage.getItem('stCur')||'$';</script>
+<style>.adslot{display:none}</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="site"><span class="logo">$</span><a href="index.html">SaveTill</a></header>
+  <script src="nav.js" defer></script>
+
+  <nav aria-label="Breadcrumb" style="font-size:13px;color:#64748b;margin:2px 0 10px"><a href="index.html" style="color:#2563eb;text-decoration:none">Home</a> &rsaquo; <span>Discount Calculator</span></nav>
+  <h1>Discount Calculator</h1>
+  <p class="sub">See the sale price and exactly how much you save.</p>
+  <p style="font-size:12px;color:#64748b;margin:-10px 0 16px">Last updated: June 2026 · Reviewed by Yuki Aoki · SaveTill</p>
+
+  <div class="adslot"></div>
+
+  <div class="card">
+    <div class="grid">
+      <div>
+        <label for="price">Original price</label>
+        <div class="field"><span class="pre">$</span><input id="price" type="number" min="0" step="any" value="80"></div>
+      </div>
+      <div>
+        <label for="disc">Discount %</label>
+        <div class="field"><input class="no-pre" id="disc" type="number" min="0" step="any" value="25"></div>
+      </div>
+      <div>
+        <label for="tax">Sales tax % (optional)</label>
+        <div class="field"><input class="no-pre" id="tax" type="number" min="0" step="any" value="0"></div>
+      </div>
+    </div>
+
+    <div class="result">
+      <div class="big" id="finalBig">—</div>
+      <div class="label">Final price</div>
+      <div class="stat" id="saved">—</div>
+    </div>
+  </div>
+
+  <div class="adslot"></div>
+
+  <div class="content">
+    <h2>How to calculate a discount</h2>
+    <p>Multiply the original price by the discount percentage and divide by 100 to find the <strong>amount off</strong>. Subtract that from the original price for the <strong>sale price</strong>. Add an optional sales tax percentage and the calculator applies it to the discounted price to show what you'll actually pay at checkout.</p>
+
+    <h2>The formulas</h2>
+    <p style="background:#f8fafc;border:1px solid #e2e8f0;border-radius:10px;padding:14px 16px;text-align:center;font-size:15px">Amount off = Price × disc% ÷ 100　·　Sale = Price − Off　·　Final = Sale × (1 + tax%)</p>
+
+    <h2>Worked example</h2>
+    <p><strong>$80</strong> at <strong>25% off</strong>:</p>
+    <ul>
+      <li>Amount off: $80 × 25 ÷ 100 = <strong>$20</strong></li>
+      <li>Sale price: <strong>$60</strong></li>
+      <li>With 8% sales tax: $60 × 1.08 = <strong>$64.80</strong> at checkout</li>
+    </ul>
+
+    <h2>Why stacked discounts surprise people</h2>
+    <p>Two discounts don't simply add up. A <strong>20% then 10%</strong> coupon isn't 30% off — the 10% applies to the already-reduced price, so you pay 0.80 × 0.90 = 0.72 of the original, i.e. <strong>28% off</strong>, not 30%.</p>
+
+    <h2>Common mistakes to avoid</h2>
+    <p>Adding stacked discount percentages together. Applying tax before the discount instead of after. Treating any percentage off as a "deal" regardless of whether you needed the item. Forgetting shipping, which can erase a small discount.</p>
+
+    <h2>Frequently asked questions</h2>
+    <div class="faq">
+      <details><summary>What is 25% off $80?</summary><p>25% of 80 is 20, so the sale price is $60.</p></details>
+      <details><summary>How do I stack two discounts?</summary><p>Apply them one at a time. 20% then 10% is 28% off, not 30%, because the second applies to the reduced price.</p></details>
+      <details><summary>How do I add tax to a sale price?</summary><p>Multiply the discounted price by (1 + tax rate). Use the optional tax field.</p></details>
+      <details><summary>How do I find the percent off from two prices?</summary><p>(Original − Sale) ÷ Original × 100. From $80 to $60 = 25% off.</p></details>
+      <details><summary>Is a discount always worth it?</summary><p>Only if you needed the item — a percentage off something you wouldn't have bought still costs money.</p></details>
+      <details><summary>Is my data saved?</summary><p>No. Everything runs in your browser; nothing is uploaded.</p></details>
+    </div>
+
+    <div class="more">
+      🔗 More everyday tools: <a href="percentage-calculator.html">Percentage →</a> &nbsp;·&nbsp; <a href="tip-calculator.html">Tip →</a> &nbsp;·&nbsp; <a href="hours-calculator.html">Hours →</a> &nbsp;·&nbsp; <a href="index.html">All tools →</a>
+    </div>
+  </div>
+
+  <footer>
+    <p><a href="index.html">Home</a> · <a href="about.html">About</a> · <a href="privacy.html">Privacy Policy</a> · <a href="contact.html">Contact</a></p>
+    <p>© <span id="yr"></span> SaveTill. Free money calculators.</p>
+  </footer>
+</div>
+
+<script>
+  document.getElementById('yr').textContent=new Date().getFullYear();
+  ['price','disc','tax'].forEach(function(id){document.getElementById(id).addEventListener('input',calc);});
+  function fmt(n){return (window.ST_CUR||'$')+(Math.round(n*100)/100).toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2});}
+  function calc(){
+    var p=parseFloat(document.getElementById('price').value)||0;
+    var d=parseFloat(document.getElementById('disc').value)||0;
+    var t=parseFloat(document.getElementById('tax').value)||0;
+    var off=p*d/100;
+    var sale=p-off;
+    var fin=sale*(1+t/100);
+    document.getElementById('finalBig').textContent=fmt(fin);
+    document.getElementById('saved').textContent='You save '+fmt(off)+' ('+(Math.round(d*100)/100)+'% off)';
+  }
+  calc();
+</script>
+</body>
+</html>

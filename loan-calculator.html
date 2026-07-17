@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Loan Calculator – Monthly Payment &amp; Total Interest | SaveTill</title>
+<meta name="description" content="Free loan calculator. Enter your loan amount, interest rate, and term to see your monthly payment, total interest, and total cost. Works for car, personal, and home loans.">
+<meta name="robots" content="index, follow">
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-5609323917031315" crossorigin="anonymous"></script>
+<link rel="canonical" href="https://savetill.net/loan-calculator">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://savetill.net/"},{"@type":"ListItem","position":2,"name":"Loan Calculator"}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"Loan Calculator","url":"https://savetill.net/loan-calculator","applicationCategory":"FinanceApplication","operatingSystem":"Any","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"author":{"@type":"Person","name":"Yuki Aoki","url":"https://savetill.net/about"},"reviewedBy":{"@type":"Person","name":"Yuki Aoki"},"dateModified":"2026-06-30","publisher":{"@type":"Organization","name":"SaveTill"}}</script>
+<meta property="og:title" content="Loan Calculator – Monthly Payment & Total Interest">
+<meta property="og:description" content="See your monthly loan payment and how much interest you'll pay over the life of the loan.">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://savetill.net/og-image.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://savetill.net/og-image.png">
+
+<script type="application/ld+json">
+{
+  "@context":"https://schema.org","@type":"FAQPage","mainEntity":[
+    {"@type":"Question","name":"How is the monthly loan payment calculated?","acceptedAnswer":{"@type":"Answer","text":"The calculator uses the standard amortization formula based on your loan amount, annual interest rate, and term to find a fixed monthly payment that pays off the loan by the end of the term."}},
+    {"@type":"Question","name":"What types of loans does this work for?","acceptedAnswer":{"@type":"Answer","text":"Any fixed-rate installment loan: car loans, personal loans, student loans, and home loans. It does not model variable rates or extra fees."}},
+    {"@type":"Question","name":"Is APR the same as the interest rate?","acceptedAnswer":{"@type":"Answer","text":"Not exactly. APR includes certain fees on top of the interest rate. For a rough estimate you can enter the APR in the rate field."}},
+    {"@type":"Question","name":"How does the loan term affect total interest?","acceptedAnswer":{"@type":"Answer","text":"A longer term lowers the monthly payment but increases total interest because you borrow for longer. A shorter term raises the monthly payment but cuts total interest."}},
+    {"@type":"Question","name":"Do extra payments help?","acceptedAnswer":{"@type":"Answer","text":"Yes. Extra payments reduce the principal directly, shorten the loan, and cut the interest you pay. Check for any prepayment penalty first."}},
+    {"@type":"Question","name":"What is amortization?","acceptedAnswer":{"@type":"Answer","text":"Amortization is the schedule that splits each fixed payment into interest and principal. Early payments are mostly interest; later ones are mostly principal."}},
+    {"@type":"Question","name":"Does a lower rate or shorter term save more?","acceptedAnswer":{"@type":"Answer","text":"Both reduce interest. A lower rate helps without raising your payment, while a shorter term saves the most interest but increases the monthly cost."}},
+    {"@type":"Question","name":"Is my data saved?","acceptedAnswer":{"@type":"Answer","text":"No. Everything runs in your browser and nothing is uploaded."}}
+  ]
+}
+</script>
+
+<style>
+  :root{--ink:#0f172a;--muted:#64748b;--brand:#2563eb;--brand-2:#0ea5e9;--good:#16a34a;--ring:#e2e8f0;--soft:#f1f5f9;--card:#fff}
+  *{box-sizing:border-box}
+  body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;color:var(--ink);background:linear-gradient(180deg,#eef2ff,#f8fafc 240px);line-height:1.55}
+  .wrap{max-width:820px;margin:0 auto;padding:24px 16px 64px}
+  header.site{display:flex;align-items:center;gap:10px;padding:8px 0 18px}
+  header.site .logo{width:34px;height:34px;border-radius:9px;background:linear-gradient(135deg,var(--brand),var(--brand-2));display:grid;place-items:center;color:#fff;font-weight:800}
+  header.site a{color:inherit;text-decoration:none;font-weight:800;font-size:18px}
+  h1{font-size:28px;line-height:1.2;margin:6px 0 6px}
+  .sub{color:var(--muted);margin:0 0 18px}
+  .card{background:var(--card);border:1px solid var(--ring);border-radius:16px;padding:20px;box-shadow:0 6px 24px rgba(2,6,23,.06)}
+  .grid{display:grid;grid-template-columns:1fr 1fr 1fr;gap:14px}
+  @media(max-width:560px){.grid{grid-template-columns:1fr}}
+  label{display:block;font-size:13px;font-weight:600;color:#334155;margin:0 0 6px}
+  .field{position:relative}
+  .field .pre{position:absolute;left:12px;top:50%;transform:translateY(-50%);color:var(--muted);font-weight:600}
+  input[type=number]{width:100%;padding:12px 12px 12px 28px;border:1px solid var(--ring);border-radius:10px;font-size:16px;outline:none;background:#fff}
+  input.no-pre{padding-left:12px}
+  input:focus{border-color:var(--brand);box-shadow:0 0 0 3px rgba(37,99,235,.15)}
+  .hint{font-size:12px;color:var(--muted);margin-top:4px}
+  .result{margin-top:18px;background:linear-gradient(135deg,#eff6ff,#ecfeff);border:1px solid #dbeafe;border-radius:14px;padding:20px;text-align:center}
+  .result .big{font-size:34px;font-weight:800;color:var(--brand)}
+  .result .label{color:var(--muted);font-size:14px;margin-top:2px}
+  .stats{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin-top:16px}
+  @media(max-width:560px){.stats{grid-template-columns:1fr}}
+  .stat{background:var(--soft);border-radius:12px;padding:12px;text-align:center}
+  .stat .v{font-weight:800;font-size:18px}
+  .stat .k{font-size:12px;color:var(--muted)}
+  .adslot{margin:26px 0;min-height:90px;border:1px dashed var(--ring);border-radius:12px;display:grid;place-items:center;color:#64748b;font-size:13px;background:#fff}
+  .content h2{font-size:20px;margin:28px 0 8px}
+  .content p{color:#334155}
+  .faq details{border:1px solid var(--ring);border-radius:10px;padding:10px 14px;margin:8px 0;background:#fff}
+  .faq summary{font-weight:600;cursor:pointer}
+  .more{margin-top:24px;background:#fff;border:1px solid var(--ring);border-radius:12px;padding:14px 16px}
+  .more a{color:var(--brand);text-decoration:none;font-weight:600}
+  footer{margin-top:36px;color:var(--muted);font-size:13px;text-align:center}
+  footer a{color:var(--brand);text-decoration:none}
+  .disclaimer{font-size:12px;color:#64748b;margin-top:8px}
+</style>
+<script>window.ST_CUR=localStorage.getItem('stCur')||'$';</script>
+<style>.adslot{display:none}</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="site"><span class="logo">$</span><a href="index.html">SaveTill</a></header>
+  <script src="nav.js" defer></script>
+
+  <nav aria-label="Breadcrumb" style="font-size:13px;color:#64748b;margin:2px 0 10px"><a href="index.html" style="color:#2563eb;text-decoration:none">Home</a> &rsaquo; <span>Loan Calculator</span></nav>
+  <h1>Loan Calculator</h1>
+  <p class="sub">Find your monthly payment and see the total interest over the life of any fixed-rate loan.</p>
+  <p style="font-size:12px;color:#64748b;margin:-10px 0 16px">Last updated: June 2026 · Reviewed by Yuki Aoki · SaveTill</p>
+
+  <div class="adslot"></div>
+
+  <div class="card">
+    <div class="grid">
+      <div>
+        <label for="amount">Loan amount</label>
+        <div class="field"><span class="pre">$</span><input id="amount" type="number" min="0" step="any" value="20000"></div>
+      </div>
+      <div>
+        <label for="rate">Annual interest rate</label>
+        <div class="field"><input class="no-pre" id="rate" type="number" min="0" step="any" value="7"></div>
+        <div class="hint">Enter % — e.g. 7</div>
+      </div>
+      <div>
+        <label for="years">Term (years)</label>
+        <div class="field"><input class="no-pre" id="years" type="number" min="1" step="any" value="5"></div>
+      </div>
+    </div>
+
+    <div class="result">
+      <div class="big" id="payBig">—</div>
+      <div class="label">Estimated monthly payment</div>
+      <div class="stats">
+        <div class="stat"><div class="v" id="total">—</div><div class="k">Total paid</div></div>
+        <div class="stat"><div class="v" id="interest">—</div><div class="k">Total interest</div></div>
+      </div>
+    </div>
+    <div class="disclaimer">Estimates only, for general information. Not financial advice. Your actual loan terms, fees, and APR may differ.</div>
+  </div>
+
+  <details style="margin-top:16px;background:#fff;border:1px solid #e2e8f0;border-radius:12px;padding:10px 16px"><summary style="cursor:pointer;font-weight:700;color:#0f172a">View amortization schedule (by year)</summary><div style="overflow-x:auto;margin-top:10px"><table id="amortTable" style="width:100%;border-collapse:collapse;font-size:13px"></table></div></details>
+
+  <div class="adslot"></div>
+
+  <div class="content">
+    <h2>How this loan calculator works</h2>
+    <p>Enter how much you want to borrow, the annual interest rate, and the term in years. The calculator works out a fixed monthly payment using the standard amortization formula — the same method banks use — so the loan is fully paid off by the end of the term. It also shows the total amount you'll pay and how much of that is interest.</p>
+
+    <h2>The formula it uses</h2>
+    <p>Every fixed-rate installment loan follows the same equation:</p>
+    <p style="background:#f8fafc;border:1px solid #e2e8f0;border-radius:10px;padding:14px 16px;text-align:center;font-size:16px">M = P × [ r(1+r)<sup>n</sup> ] ÷ [ (1+r)<sup>n</sup> − 1 ]</p>
+    <p><strong>P</strong> is the amount borrowed, <strong>r</strong> is the monthly rate (annual rate ÷ 12), and <strong>n</strong> is the number of monthly payments (years × 12). The result is a level payment that covers interest first and chips away at principal over time.</p>
+
+    <h2>Worked example</h2>
+    <p>Borrow <strong>$20,000</strong> at <strong>7%</strong> over <strong>5 years</strong>:</p>
+    <ul>
+      <li>Monthly payment: <strong>≈ $396</strong></li>
+      <li>Total paid: <strong>≈ $23,761</strong></li>
+      <li>Total interest: <strong>≈ $3,761</strong></li>
+    </ul>
+
+    <h2>How the term changes the cost</h2>
+    <p>Same $20,000 loan at 7%, but over <strong>3 years</strong> instead of 5: the payment rises to about <strong>$618/month</strong>, yet total interest drops to roughly <strong>$2,232</strong> — about <strong>$1,500 less</strong> than the 5-year version. Shorter terms cost more monthly but far less overall.</p>
+
+    <h2>Key terms</h2>
+    <p><strong>Principal</strong> — the amount you borrow. <strong>Interest rate</strong> — the yearly cost of borrowing, before fees. <strong>APR</strong> — the rate plus certain fees, better for comparing offers. <strong>Term</strong> — how long you take to repay. <strong>Amortization</strong> — the gradual shift of each payment from interest toward principal.</p>
+
+    <h2>Common mistakes to avoid</h2>
+    <p>Picking the longest term just for a low monthly payment and overpaying in interest. Comparing loans by interest rate instead of APR. Forgetting origination or processing fees that aren't in the quoted rate. Assuming a variable-rate loan will stay at today's rate — this tool models fixed rates only.</p>
+
+    <h2>Frequently asked questions</h2>
+    <div class="faq">
+      <details><summary>What types of loans does this work for?</summary><p>Any fixed-rate installment loan: car loans, personal loans, student loans, and home loans (mortgages). It does not model variable rates or extra fees.</p></details>
+      <details><summary>Is APR the same as interest rate?</summary><p>Not exactly. APR includes certain fees on top of the interest rate. For a rough estimate you can enter the APR in the rate field.</p></details>
+      <details><summary>How does the term affect total interest?</summary><p>A longer term lowers the monthly payment but raises total interest. A shorter term does the opposite — see the example above.</p></details>
+      <details><summary>Do extra payments help?</summary><p>Yes. Extra payments reduce principal directly, shorten the loan, and cut interest. Check for any prepayment penalty first.</p></details>
+      <details><summary>What is amortization?</summary><p>It's the schedule that splits each fixed payment into interest and principal. Open the schedule above to see it month by month.</p></details>
+      <details><summary>Why is early-payment interest so high?</summary><p>Interest is charged on the remaining balance, which is largest at the start, so early payments are mostly interest.</p></details>
+      <details><summary>Does a lower rate or shorter term save more?</summary><p>Both reduce interest. A lower rate helps without raising your payment; a shorter term saves the most but costs more monthly.</p></details>
+      <details><summary>Is my data saved?</summary><p>No. Everything runs in your browser and nothing is uploaded.</p></details>
+    </div>
+
+    <div class="more">
+      🔗 More loans &amp; debt tools: <a href="mortgage-calculator.html">Mortgage →</a> &nbsp;·&nbsp; <a href="auto-loan-calculator.html">Auto Loan →</a> &nbsp;·&nbsp; <a href="credit-card-payoff.html">Credit Card Payoff →</a> &nbsp;·&nbsp; <a href="index.html">All tools →</a>
+    </div>
+  </div>
+
+  <footer>
+    <p><a href="index.html">Home</a> · <a href="about.html">About</a> · <a href="privacy.html">Privacy Policy</a> · <a href="contact.html">Contact</a></p>
+    <p>© <span id="yr"></span> SaveTill. Free savings tools.</p>
+  </footer>
+</div>
+
+<script>
+  document.getElementById('yr').textContent=new Date().getFullYear();
+  ['amount','rate','years'].forEach(function(id){document.getElementById(id).addEventListener('input',calc);});
+  function fmt(n){return (window.ST_CUR||'$')+Math.round(n).toLocaleString('en-US');}
+  function amort(L,i,pay,n){
+    var t=document.getElementById('amortTable');if(!t)return;
+    var bal=L,yi=0,yp=0,rows='';
+    for(var m=1;m<=n;m++){
+      var intr=bal*i,prin=pay-intr;if(prin>bal)prin=bal;
+      bal-=prin;yi+=intr;yp+=prin;
+      if(m%12===0||m===n){
+        var c='padding:6px 8px;border-bottom:1px solid #eef2f7';
+        rows+='<tr><td style="'+c+'">'+Math.ceil(m/12)+'</td><td style="'+c+';text-align:right">'+fmt(yp)+'</td><td style="'+c+';text-align:right">'+fmt(yi)+'</td><td style="'+c+';text-align:right">'+fmt(Math.max(0,bal))+'</td></tr>';
+        yi=0;yp=0;
+      }
+      if(bal<=0)break;
+    }
+    var h='padding:6px 8px;text-align:right;color:#64748b;font-size:12px';
+    t.innerHTML='<thead><tr><th style="padding:6px 8px;text-align:left;color:#64748b;font-size:12px">Year</th><th style="'+h+'">Principal</th><th style="'+h+'">Interest</th><th style="'+h+'">Balance</th></tr></thead><tbody>'+rows+'</tbody>';
+  }
+  function calc(){
+    var P=parseFloat(document.getElementById('amount').value)||0;
+    var annual=(parseFloat(document.getElementById('rate').value)||0)/100;
+    var years=parseFloat(document.getElementById('years').value)||0;
+    var n=Math.round(years*12);
+    var payEl=document.getElementById('payBig');
+    if(P<=0||n<=0){payEl.textContent='—';document.getElementById('total').textContent='—';document.getElementById('interest').textContent='—';return;}
+    var i=annual/12;
+    var payment;
+    if(i===0){payment=P/n;}
+    else{payment=P*i*Math.pow(1+i,n)/(Math.pow(1+i,n)-1);}
+    var total=payment*n;
+    var interest=total-P;
+    payEl.textContent=fmt(payment);
+    document.getElementById('total').textContent=fmt(total);
+    document.getElementById('interest').textContent=fmt(Math.max(0,interest));
+    amort(P,i,payment,n);
+  }
+  calc();
+</script>
+</body>
+</html>

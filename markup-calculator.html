@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Markup Calculator – Selling Price from Cost | SaveTill</title>
+<meta name="description" content="Free markup calculator. Enter your cost and markup percentage to get the selling price, profit, and resulting margin. Ideal for retail and ecommerce pricing.">
+<meta name="robots" content="index, follow">
+<meta name="google-site-verification" content="BuUxXVAO_NKIyF4n6360b5zCXGABFgr4TGQgTNRMU44" />
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-5609323917031315" crossorigin="anonymous"></script>
+<link rel="canonical" href="https://savetill.net/markup-calculator">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://savetill.net/"},{"@type":"ListItem","position":2,"name":"Markup Calculator"}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"Markup Calculator","url":"https://savetill.net/markup-calculator","applicationCategory":"FinanceApplication","operatingSystem":"Any","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"author":{"@type":"Person","name":"Yuki Aoki","url":"https://savetill.net/about"},"reviewedBy":{"@type":"Person","name":"Yuki Aoki"},"dateModified":"2026-06-30","publisher":{"@type":"Organization","name":"SaveTill"}}</script>
+<meta property="og:title" content="Markup Calculator – Selling Price from Cost">
+<meta property="og:description" content="Set your selling price from cost and markup %.">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://savetill.net/og-image.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://savetill.net/og-image.png">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[
+ {"@type":"Question","name":"How do I calculate markup?","acceptedAnswer":{"@type":"Answer","text":"Multiply the cost by the markup percentage divided by 100 to get the profit, then add it to the cost for the selling price."}},
+ {"@type":"Question","name":"What is markup vs margin?","acceptedAnswer":{"@type":"Answer","text":"Markup is profit as a percentage of cost. Margin is profit as a percentage of the selling price. Markup percentages are always higher than the matching margin."}},
+ {"@type":"Question","name":"Cost $40 with 150% markup — what's the price?","acceptedAnswer":{"@type":"Answer","text":"Profit is $60, so the selling price is $100, which equals a 60% margin."}},
+ {"@type":"Question","name":"How do I convert markup to margin?","acceptedAnswer":{"@type":"Answer","text":"Margin = markup / (1 + markup as a decimal). A 150% markup equals a 60% margin; a 100% markup equals a 50% margin."}},
+ {"@type":"Question","name":"How do I choose a markup?","acceptedAnswer":{"@type":"Answer","text":"Cover all your costs and your target profit. Retailers like markup because it's quick to apply, but always check the resulting margin to confirm real profitability."}},
+ {"@type":"Question","name":"Is my data saved?","acceptedAnswer":{"@type":"Answer","text":"No. Everything runs in your browser and nothing is uploaded."}}
+]}
+</script>
+<style>
+  :root{--ink:#0f172a;--muted:#64748b;--brand:#2563eb;--brand-2:#0ea5e9;--ring:#e2e8f0;--soft:#f1f5f9;--card:#fff}
+  *{box-sizing:border-box}
+  body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;color:var(--ink);background:linear-gradient(180deg,#eef2ff,#f8fafc 240px);line-height:1.55}
+  .wrap{max-width:820px;margin:0 auto;padding:24px 16px 64px}
+  header.site{display:flex;align-items:center;gap:10px;padding:8px 0 18px}
+  header.site .logo{width:34px;height:34px;border-radius:9px;background:linear-gradient(135deg,var(--brand),var(--brand-2));display:grid;place-items:center;color:#fff;font-weight:800}
+  header.site a{color:inherit;text-decoration:none;font-weight:800;font-size:18px}
+  h1{font-size:28px;line-height:1.2;margin:6px 0 6px}
+  .sub{color:var(--muted);margin:0 0 18px}
+  .card{background:var(--card);border:1px solid var(--ring);border-radius:16px;padding:20px;box-shadow:0 6px 24px rgba(2,6,23,.06)}
+  .grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+  @media(max-width:560px){.grid{grid-template-columns:1fr}}
+  label{display:block;font-size:13px;font-weight:600;color:#334155;margin:0 0 6px}
+  .field{position:relative}
+  .field .pre{position:absolute;left:12px;top:50%;transform:translateY(-50%);color:var(--muted);font-weight:600}
+  input[type=number]{width:100%;padding:12px 12px 12px 28px;border:1px solid var(--ring);border-radius:10px;font-size:16px;outline:none;background:#fff}
+  input.no-pre{padding-left:12px}
+  input:focus{border-color:var(--brand);box-shadow:0 0 0 3px rgba(37,99,235,.15)}
+  .result{margin-top:18px;background:linear-gradient(135deg,#eff6ff,#ecfeff);border:1px solid #dbeafe;border-radius:14px;padding:20px;text-align:center}
+  .result .big{font-size:34px;font-weight:800;color:var(--brand)}
+  .result .label{color:var(--muted);font-size:14px;margin-top:2px}
+  .stats{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin-top:16px}
+  @media(max-width:560px){.stats{grid-template-columns:1fr}}
+  .stat{background:var(--soft);border-radius:12px;padding:12px;text-align:center}
+  .stat .v{font-weight:800;font-size:18px}
+  .stat .k{font-size:12px;color:var(--muted)}
+  .adslot{margin:26px 0;min-height:90px;border:1px dashed var(--ring);border-radius:12px;display:grid;place-items:center;color:#64748b;font-size:13px;background:#fff}
+  .content h2{font-size:20px;margin:28px 0 8px}
+  .content p{color:#334155}
+  .faq details{border:1px solid var(--ring);border-radius:10px;padding:10px 14px;margin:8px 0;background:#fff}
+  .faq summary{font-weight:600;cursor:pointer}
+  .more{margin-top:24px;background:#fff;border:1px solid var(--ring);border-radius:12px;padding:14px 16px}
+  .more a{color:var(--brand);text-decoration:none;font-weight:600}
+  footer{margin-top:36px;color:var(--muted);font-size:13px;text-align:center}
+  footer a{color:var(--brand);text-decoration:none}
+</style>
+<script>window.ST_CUR=localStorage.getItem('stCur')||'$';</script>
+<style>.adslot{display:none}</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="site"><span class="logo">$</span><a href="index.html">SaveTill</a></header>
+  <script src="nav.js" defer></script>
+
+  <nav aria-label="Breadcrumb" style="font-size:13px;color:#64748b;margin:2px 0 10px"><a href="index.html" style="color:#2563eb;text-decoration:none">Home</a> &rsaquo; <span>Markup Calculator</span></nav>
+  <h1>Markup Calculator</h1>
+  <p class="sub">Set your selling price from a cost and a markup percentage.</p>
+  <p style="font-size:12px;color:#64748b;margin:-10px 0 16px">Last updated: June 2026 · Reviewed by Yuki Aoki · SaveTill</p>
+
+  <div class="adslot"></div>
+
+  <div class="card">
+    <div class="grid">
+      <div>
+        <label for="cost">Cost</label>
+        <div class="field"><span class="pre">$</span><input id="cost" type="number" min="0" step="any" value="40"></div>
+      </div>
+      <div>
+        <label for="markup">Markup %</label>
+        <div class="field"><input class="no-pre" id="markup" type="number" min="0" step="any" value="150"></div>
+      </div>
+    </div>
+
+    <div class="result">
+      <div class="big" id="priceBig">—</div>
+      <div class="label">Selling price</div>
+      <div class="stats">
+        <div class="stat"><div class="v" id="profit">—</div><div class="k">Profit per unit</div></div>
+        <div class="stat"><div class="v" id="margin">—</div><div class="k">Resulting margin</div></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="adslot"></div>
+
+  <div class="content">
+    <h2>How to calculate a selling price from markup</h2>
+    <p>Markup is how much you add to the <strong>cost</strong> to set your price. Multiply the cost by the markup percentage to get the profit, then add it to the cost for the <strong>selling price</strong>. The calculator also shows the resulting profit <strong>margin</strong>, so you see both views of the same price at once.</p>
+
+    <h2>The formulas</h2>
+    <p style="background:#f8fafc;border:1px solid #e2e8f0;border-radius:10px;padding:14px 16px;text-align:center;font-size:15px">Price = Cost × (1 + markup% ÷ 100)　·　Profit = Price − Cost　·　Margin = Profit ÷ Price × 100</p>
+
+    <h2>Worked example</h2>
+    <p>Cost <strong>$40</strong> with a <strong>150%</strong> markup:</p>
+    <ul>
+      <li>Profit: $40 × 150 ÷ 100 = <strong>$60</strong></li>
+      <li>Selling price: <strong>$100</strong></li>
+      <li>Resulting margin: $60 ÷ $100 = <strong>60%</strong></li>
+    </ul>
+
+    <h2>Markup is not margin</h2>
+    <p>They describe the same profit differently: markup is on cost, margin is on price. To convert, <strong>margin = markup ÷ (1 + markup)</strong>. So a 150% markup is a 60% margin, a 100% markup is a 50% margin, and a 50% markup is a 33% margin. Quoting one as the other is a classic pricing error.</p>
+
+    <h2>Common mistakes to avoid</h2>
+    <p>Confusing markup with margin when setting prices. Marking up only on product cost while ignoring shipping, fees, and returns. Assuming a high markup guarantees profit — check the margin after all costs.</p>
+
+    <h2>Frequently asked questions</h2>
+    <div class="faq">
+      <details><summary>Cost $40 with 150% markup — what's the price?</summary><p>Profit is $60, so the selling price is $100. That equals a 60% margin.</p></details>
+      <details><summary>Is markup the same as margin?</summary><p>No. Markup is based on cost; margin on selling price. Markup % is always higher than the equivalent margin %.</p></details>
+      <details><summary>How do I convert markup to margin?</summary><p>Margin = markup ÷ (1 + markup). 150% markup = 60% margin.</p></details>
+      <details><summary>How do I choose a markup?</summary><p>Cover all costs plus your target profit, then verify the resulting margin.</p></details>
+      <details><summary>Is my data saved?</summary><p>No. Everything runs in your browser; nothing is uploaded.</p></details>
+    </div>
+
+    <div class="more">
+      🔗 More business tools: <a href="profit-margin-calculator.html">Profit Margin →</a> &nbsp;·&nbsp; <a href="sales-tax-calculator.html">Sales Tax →</a> &nbsp;·&nbsp; <a href="vat-calculator.html">VAT →</a> &nbsp;·&nbsp; <a href="index.html">All tools →</a>
+    </div>
+  </div>
+
+  <footer>
+    <p><a href="index.html">Home</a> · <a href="about.html">About</a> · <a href="privacy.html">Privacy Policy</a> · <a href="contact.html">Contact</a></p>
+    <p>© <span id="yr"></span> SaveTill. Free money calculators.</p>
+  </footer>
+</div>
+
+<script>
+  document.getElementById('yr').textContent=new Date().getFullYear();
+  ['cost','markup'].forEach(function(id){document.getElementById(id).addEventListener('input',calc);});
+  function money(n){return (window.ST_CUR||'$')+(Math.round(n*100)/100).toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2});}
+  function pct(n){return (Math.round(n*100)/100)+'%';}
+  function calc(){
+    var cost=parseFloat(document.getElementById('cost').value)||0;
+    var mk=(parseFloat(document.getElementById('markup').value)||0)/100;
+    var profit=cost*mk;
+    var price=cost+profit;
+    document.getElementById('priceBig').textContent=money(price);
+    document.getElementById('profit').textContent=money(profit);
+    document.getElementById('margin').textContent=price>0?pct(profit/price*100):'—';
+  }
+  calc();
+</script>
+</body>
+</html>

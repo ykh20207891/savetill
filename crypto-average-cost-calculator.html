@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Crypto Average Cost Calculator – Average Down Price | SaveTill</title>
+<meta name="description" content="Free crypto average cost calculator. Add each buy to get your average price per coin after averaging down on Bitcoin or any cryptocurrency.">
+<meta name="robots" content="index, follow">
+<meta name="google-site-verification" content="BuUxXVAO_NKIyF4n6360b5zCXGABFgr4TGQgTNRMU44" />
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-5609323917031315" crossorigin="anonymous"></script>
+<link rel="canonical" href="https://savetill.net/crypto-average-cost-calculator">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://savetill.net/"},{"@type":"ListItem","position":2,"name":"Crypto Average Cost Calculator"}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"Crypto Average Cost Calculator","url":"https://savetill.net/crypto-average-cost-calculator","applicationCategory":"FinanceApplication","operatingSystem":"Any","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"author":{"@type":"Person","name":"Yuki Aoki","url":"https://savetill.net/about"},"reviewedBy":{"@type":"Person","name":"Yuki Aoki"},"dateModified":"2026-06-30","publisher":{"@type":"Organization","name":"SaveTill"}}</script>
+<meta property="og:title" content="Crypto Average Cost Calculator – Average Down Price">
+<meta property="og:description" content="Work out your average buy price after averaging down.">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://savetill.net/og-image.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://savetill.net/og-image.png">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[
+ {"@type":"Question","name":"How do I calculate my average crypto cost?","acceptedAnswer":{"@type":"Answer","text":"Add up the total amount of money you invested across all your buys, then divide by the total number of coins you received. Average cost = total invested ÷ total coins."}},
+ {"@type":"Question","name":"What does 'averaging down' mean?","acceptedAnswer":{"@type":"Answer","text":"Averaging down means buying more of a coin after the price has dropped, which lowers your overall average purchase price. It reduces the price at which you break even, but it also increases your position in an asset that is falling."}},
+ {"@type":"Question","name":"I bought $100 at $50,000 and $100 at $40,000 — what's my average?","acceptedAnswer":{"@type":"Answer","text":"You invested $200 total and received about 0.0045 coins (0.002 + 0.0025). Your average cost is $200 ÷ 0.0045 ≈ $44,444 per coin."}},
+ {"@type":"Question","name":"Does it work with coins or with dollar amounts?","acceptedAnswer":{"@type":"Answer","text":"This calculator uses the price and the dollar amount of each buy. It converts each amount to coins automatically, then averages, so you don't need to know the coin quantities yourself."}},
+ {"@type":"Question","name":"Is my data saved?","acceptedAnswer":{"@type":"Answer","text":"No. Everything runs in your browser and nothing is uploaded."}}
+]}
+</script>
+<style>
+  :root{--ink:#0f172a;--muted:#64748b;--brand:#2563eb;--brand-2:#0ea5e9;--good:#16a34a;--bad:#dc2626;--ring:#e2e8f0;--soft:#f1f5f9;--card:#fff}
+  *{box-sizing:border-box}
+  body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;color:var(--ink);background:linear-gradient(180deg,#eef2ff,#f8fafc 240px);line-height:1.55}
+  .wrap{max-width:820px;margin:0 auto;padding:24px 16px 64px}
+  header.site{display:flex;align-items:center;gap:10px;padding:8px 0 18px}
+  header.site .logo{width:34px;height:34px;border-radius:9px;background:linear-gradient(135deg,var(--brand),var(--brand-2));display:grid;place-items:center;color:#fff;font-weight:800}
+  header.site a{color:inherit;text-decoration:none;font-weight:800;font-size:18px}
+  h1{font-size:28px;line-height:1.2;margin:6px 0 6px}
+  .sub{color:var(--muted);margin:0 0 18px}
+  .card{background:var(--card);border:1px solid var(--ring);border-radius:16px;padding:20px;box-shadow:0 6px 24px rgba(2,6,23,.06)}
+  .buy{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-bottom:12px}
+  .buyhead{font-size:12px;font-weight:700;color:var(--muted);text-transform:uppercase;letter-spacing:.03em;margin:6px 0 4px}
+  @media(max-width:560px){.buy{grid-template-columns:1fr 1fr}}
+  label{display:block;font-size:13px;font-weight:600;color:#334155;margin:0 0 6px}
+  .field{position:relative}
+  .field .pre{position:absolute;left:12px;top:50%;transform:translateY(-50%);color:var(--muted);font-weight:600}
+  input[type=number]{width:100%;padding:12px 12px 12px 28px;border:1px solid var(--ring);border-radius:10px;font-size:16px;outline:none;background:#fff}
+  input:focus{border-color:var(--brand);box-shadow:0 0 0 3px rgba(37,99,235,.15)}
+  .addbtn{margin-top:4px;background:#eff6ff;color:var(--brand);border:1px solid #dbeafe;border-radius:10px;padding:9px 14px;font-size:13px;font-weight:700;cursor:pointer}
+  .result{margin-top:18px;background:linear-gradient(135deg,#eff6ff,#ecfeff);border:1px solid #dbeafe;border-radius:14px;padding:20px;text-align:center}
+  .result .big{font-size:34px;font-weight:800;color:var(--brand)}
+  .result .label{color:var(--muted);font-size:14px;margin-top:2px}
+  .stats{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin-top:16px}
+  @media(max-width:560px){.stats{grid-template-columns:1fr}}
+  .stat{background:var(--soft);border-radius:12px;padding:12px;text-align:center}
+  .stat .v{font-weight:800;font-size:18px}
+  .stat .k{font-size:12px;color:var(--muted)}
+  .adslot{margin:26px 0;min-height:90px;border:1px dashed var(--ring);border-radius:12px;display:grid;place-items:center;color:#64748b;font-size:13px;background:#fff}
+  .content h2{font-size:20px;margin:28px 0 8px}
+  .content p{color:#334155}
+  .faq details{border:1px solid var(--ring);border-radius:10px;padding:10px 14px;margin:8px 0;background:#fff}
+  .faq summary{font-weight:600;cursor:pointer}
+  .more{margin-top:24px;background:#fff;border:1px solid var(--ring);border-radius:12px;padding:14px 16px}
+  .more a{color:var(--brand);text-decoration:none;font-weight:600}
+  footer{margin-top:36px;color:var(--muted);font-size:13px;text-align:center}
+  footer a{color:var(--brand);text-decoration:none}
+  .disclaimer{font-size:12px;color:#64748b;margin-top:8px}
+</style>
+<script>window.ST_CUR=localStorage.getItem('stCur')||'$';</script>
+<style>.adslot{display:none}</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="site"><span class="logo">$</span><a href="index.html">SaveTill</a></header>
+  <script src="nav.js" defer></script>
+
+  <nav aria-label="Breadcrumb" style="font-size:13px;color:#64748b;margin:2px 0 10px"><a href="index.html" style="color:#2563eb;text-decoration:none">Home</a> &rsaquo; <span>Crypto Average Cost Calculator</span></nav>
+  <h1>Crypto Average Cost Calculator</h1>
+  <p class="sub">Find your average buy price after averaging down — for Bitcoin or any coin.</p>
+  <p style="font-size:12px;color:#64748b;margin:-10px 0 16px">Last updated: June 2026 · Reviewed by Yuki Aoki · SaveTill</p>
+  <p style="font-size:15px;color:#334155;margin:0 0 16px"><strong>Average cost = total invested ÷ total coins.</strong> Add each buy below and this calculator works out your average purchase price after averaging down — for Bitcoin, Ethereum or any coin.</p>
+
+  <div class="adslot"></div>
+
+  <div class="card">
+    <div class="buyhead">Your buys — price and amount spent</div>
+    <div id="buys">
+      <div class="buy">
+        <div><label>Buy price</label><div class="field"><span class="pre">$</span><input type="number" class="price" min="0" step="any" value="50000"></div></div>
+        <div><label>Amount spent</label><div class="field"><span class="pre">$</span><input type="number" class="amount" min="0" step="any" value="100"></div></div>
+      </div>
+      <div class="buy">
+        <div><label>Buy price</label><div class="field"><span class="pre">$</span><input type="number" class="price" min="0" step="any" value="40000"></div></div>
+        <div><label>Amount spent</label><div class="field"><span class="pre">$</span><input type="number" class="amount" min="0" step="any" value="100"></div></div>
+      </div>
+    </div>
+    <button class="addbtn" id="addBuy" type="button">+ Add another buy</button>
+
+    <div class="result">
+      <div class="big" id="avgBig">—</div>
+      <div class="label">Average cost per coin</div>
+      <div class="stats">
+        <div class="stat"><div class="v" id="totInv">—</div><div class="k">Total invested</div></div>
+        <div class="stat"><div class="v" id="totCoins">—</div><div class="k">Total coins</div></div>
+      </div>
+    </div>
+    <div class="disclaimer">For general information only. Not financial advice. Crypto is volatile and high-risk.</div>
+  </div>
+
+  <div class="adslot"></div>
+
+  <div class="content">
+    <h2>How to calculate your average crypto cost</h2>
+    <p>Enter the <strong>price</strong> you paid and the <strong>amount of money</strong> you spent for each buy. The calculator converts every buy into coins, adds them up, and divides your total spend by your total coins to give your <strong>average cost per coin</strong>. Add a row for each purchase — leave a row blank to ignore it.</p>
+
+    <h2>The formula</h2>
+    <p style="background:#f8fafc;border:1px solid #e2e8f0;border-radius:10px;padding:14px 16px;text-align:center;font-size:15px">Coins per buy = Amount ÷ Price　·　Average cost = Total amount ÷ Total coins</p>
+
+    <h2>Worked example</h2>
+    <p>Two buys of <strong>$100</strong> each — one at <strong>$50,000</strong>, one at <strong>$40,000</strong>:</p>
+    <ul>
+      <li>Coins: $100 ÷ $50,000 = 0.002, plus $100 ÷ $40,000 = 0.0025 → <strong>0.0045 coins</strong></li>
+      <li>Total invested: <strong>$200</strong></li>
+      <li>Average cost: $200 ÷ 0.0045 = <strong>≈ $44,444 per coin</strong></li>
+    </ul>
+
+    <h2>What is averaging down?</h2>
+    <p>Averaging down means buying more after the price falls, which lowers your average entry and the price you need to break even. In the example, a second buy at $40,000 pulled the average from $50,000 down to about $44,444. The trade-off: you're adding to a position that is losing — so it raises your stake and your risk if the price keeps dropping.</p>
+
+    <h2>Averaging down on Bitcoin, Ethereum or any coin</h2>
+    <p>Because you enter the price and the amount spent, the tool fits any cryptocurrency. <strong>Ethereum example:</strong> buy <strong>$300 of ETH at $3,000</strong>, then another <strong>$300 at $2,000</strong>. You receive 0.1 + 0.15 = <strong>0.25 ETH</strong> for $600, so your average cost is $600 ÷ 0.25 = <strong>$2,400 per ETH</strong> — down from your first buy at $3,000. The same method works as a <strong>Bitcoin (BTC)</strong>, <strong>Solana (SOL)</strong>, or any altcoin average price calculator.</p>
+
+    <h2>Common mistakes to avoid</h2>
+    <p>Mixing up coin quantity with dollars spent. Forgetting trading fees, which slightly raise your true cost. Averaging down purely because a coin is "cheaper" without a plan — a falling price is not by itself a reason to buy. Only risk what you can afford to lose.</p>
+
+    <h2>Frequently asked questions</h2>
+    <div class="faq">
+      <details><summary>$100 at $50k and $100 at $40k — what's my average?</summary><p>You hold 0.0045 coins for $200, so your average cost is about $44,444 per coin.</p></details>
+      <details><summary>What does averaging down do?</summary><p>It lowers your average entry price by adding buys at lower prices — but increases your position in a falling asset.</p></details>
+      <details><summary>Do I enter coins or dollars?</summary><p>Enter the price and the dollars spent. The tool works out the coins for you.</p></details>
+      <details><summary>Does it include fees?</summary><p>No. Add fees to the amount spent if you want your true cost basis.</p></details>
+      <details><summary>Is my data saved?</summary><p>No. Everything runs in your browser; nothing is uploaded.</p></details>
+    </div>
+
+    <div class="more">
+      🔗 More saving &amp; investing tools: <a href="crypto-profit-calculator.html">Crypto Profit →</a> &nbsp;·&nbsp; <a href="crypto-dca-calculator.html">Crypto DCA →</a> &nbsp;·&nbsp; <a href="crypto-staking-calculator.html">Staking Yield →</a> &nbsp;·&nbsp; <a href="index.html">All tools →</a>
+    </div>
+  </div>
+
+  <footer>
+    <p><a href="index.html">Home</a> · <a href="about.html">About</a> · <a href="privacy.html">Privacy Policy</a> · <a href="contact.html">Contact</a></p>
+    <p>© <span id="yr"></span> SaveTill. Free money calculators.</p>
+  </footer>
+</div>
+
+<script>
+  document.getElementById('yr').textContent=new Date().getFullYear();
+  var buysEl=document.getElementById('buys');
+  function fmt(n){var c=window.ST_CUR||'$';return (n<0?'-'+c:c)+Math.abs(Math.round(n*100)/100).toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2});}
+  function bindRow(row){row.querySelectorAll('input').forEach(function(i){i.addEventListener('input',calc);});}
+  document.querySelectorAll('#buys .buy').forEach(bindRow);
+  document.getElementById('addBuy').addEventListener('click',function(){
+    var row=document.createElement('div');row.className='buy';
+    row.innerHTML='<div><label>Buy price</label><div class="field"><span class="pre">'+(window.ST_CUR||'$')+'</span><input type="number" class="price" min="0" step="any"></div></div>'+
+                  '<div><label>Amount spent</label><div class="field"><span class="pre">'+(window.ST_CUR||'$')+'</span><input type="number" class="amount" min="0" step="any"></div></div>';
+    buysEl.appendChild(row);bindRow(row);
+  });
+  function calc(){
+    var prices=document.querySelectorAll('#buys .price');
+    var amounts=document.querySelectorAll('#buys .amount');
+    var totAmt=0,totCoins=0;
+    for(var i=0;i<prices.length;i++){
+      var p=parseFloat(prices[i].value)||0;var a=parseFloat(amounts[i].value)||0;
+      if(p>0&&a>0){totAmt+=a;totCoins+=a/p;}
+    }
+    var big=document.getElementById('avgBig');
+    if(totCoins<=0){big.textContent='—';document.getElementById('totInv').textContent='—';document.getElementById('totCoins').textContent='—';return;}
+    big.textContent=fmt(totAmt/totCoins);
+    document.getElementById('totInv').textContent=fmt(totAmt);
+    document.getElementById('totCoins').textContent=(Math.round(totCoins*1e8)/1e8).toLocaleString('en-US',{maximumFractionDigits:8});
+  }
+  calc();
+</script>
+</body>
+</html>
